@@ -65,11 +65,13 @@
     .cta:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 0 #a66c09}
     .cta:disabled{cursor:not-allowed;opacity:.5;box-shadow:none}
     .secondary{border:2px solid var(--navy);background:#fffdf7;color:var(--navy)}
-    .secondary:hover{background:#f2ead8}
+    .secondary:hover:not(:disabled){background:#f2ead8}
+    .secondary:disabled{opacity:.5;cursor:not-allowed}
     .danger{border:2px solid var(--red);background:var(--red);color:#fff;box-shadow:0 4px 0 #89261b}
     .danger:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 0 #89261b}
     .stamp{display:inline-block;padding:8px 18px;border:4px solid var(--green);border-radius:8px;font:700 1.1rem "Courier Prime",monospace;letter-spacing:.08em;transform:rotate(-3deg);box-shadow:0 4px 12px rgba(0,0,0,.15)}
-    .author{margin:5mm 0 1mm;font-weight:800}.institution{margin:0;color:#e7dbc1;font-size:.85rem}
+    .author{margin:6mm 0 2mm;font-weight:800;line-height:1.5;color:#fff}
+    .institution{margin:0;color:#e7dbc1;font-size:.88rem;line-height:1.5}
     .phase-badge{display:inline-block;background:var(--navy);color:var(--gold);padding:4px 12px;border-radius:999px;font:700 .75rem "Courier Prime",monospace;letter-spacing:.08em;margin-bottom:6px;margin-right:6px}
     .ribbon{display:inline-block;background:var(--gold);color:var(--navy);padding:6px 14px;font:700 .85rem "Courier Prime",monospace;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);margin-bottom:4mm}
     .page-title{margin:0 0 12px;color:var(--navy);font:700 clamp(1.7rem,4vw,2.4rem)/1 "Courier Prime",monospace}
@@ -86,8 +88,18 @@
     .lab-sheet{background:linear-gradient(145deg,#101b2a,#213d5d);color:#eff7ff}
     .lab-sheet .page-title{color:#ffe29a}.lab-sheet .mission,.lab-sheet .lab-card{color:var(--ink)}.lab-sheet .ribbon{color:var(--navy)}
     .embed-container{width:100%;height:520px;border:3px solid var(--gold);border-radius:12px;overflow:hidden;background:#fff;margin-top:10px;box-shadow:0 8px 20px rgba(0,0,0,0.25);position:relative}
-    .embed-container.ggb-large{height:650px}
     .embed-container iframe{width:100%;height:100%;border:0}
+    details.cp-accordion{border:2px solid #E0A526;background:#fffaf0;border-radius:11px;margin-top:13px;overflow:hidden}
+    details.cp-accordion summary{list-style:none;cursor:pointer;padding:14px;font:700 1rem "Courier Prime",monospace;color:var(--navy);display:flex;justify-content:space-between;align-items:center;user-select:none;transition:background 0.2s;gap:10px;flex-wrap:wrap}
+    details.cp-accordion summary::-webkit-details-marker{display:none}
+    details.cp-accordion summary:hover{background:#fdf3dc}
+    details.cp-accordion summary .cp-hint{font-family:Nunito,sans-serif;font-size:0.78rem;font-weight:800;color:#b45309;background:#fef3c7;padding:4px 10px;border-radius:999px;border:1px solid #f59e0b;white-space:nowrap}
+    details.cp-accordion[open] summary .cp-hint::after{content:"▲ Tutup"}
+    details.cp-accordion:not([open]) summary .cp-hint::after{content:"▼ Klik untuk melihat"}
+    .cp-body{padding:0 14px 14px 14px;border-top:1px dashed #e0a52680}
+    .embed-container.ggb-pseudo-fs{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;margin:0!important;transform:none!important;border-radius:0!important;border:0!important;z-index:9999!important}
+    .fs-floating-close{display:none;position:fixed;top:12px;right:12px;z-index:10000;background:var(--red);color:#fff;border:2px solid #fff;border-radius:999px;padding:8px 14px;font-weight:900;font-size:.82rem;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+    .fs-floating-close.show{display:inline-flex;align-items:center;gap:6px}
     .ggb-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#17273d;border:1px solid #ffffff30;border-radius:10px;padding:10px 14px;margin-top:12px}
     .fs-btn{background:var(--gold);color:var(--navy);border:0;border-radius:8px;padding:7px 13px;font-weight:900;font-size:.8rem;display:inline-flex;align-items:center;gap:6px;box-shadow:0 3px 0 #a66c09}
     .fs-btn:hover{transform:translateY(-1px)}
@@ -99,16 +111,12 @@
     .score-title{font:700 1.1rem "Courier Prime",monospace;color:var(--gold)}
     .score-num{font-size:3rem;font-weight:900;color:#FFF;margin:8px 0}
     .hidden{display:none!important}
-
-    /* BILAH SIMBOL MATEMATIKA (EQUATION KEYPAD) */
     .math-toolbar{position:fixed;bottom:0;left:0;right:0;z-index:60;background:#101d30f7;border-top:3px solid var(--gold);padding:8px 12px;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
     .math-toolbar-inner{max-width:230mm;margin:auto;display:flex;align-items:center;gap:6px;overflow-x:auto}
     .math-toolbar-label{color:var(--gold);font:700 .75rem "Courier Prime",monospace;white-space:nowrap;margin-right:4px}
     .sym-btn{min-width:36px;height:34px;padding:0 10px;border-radius:8px;border:1.5px solid #ffffff38;background:#1B2A41;color:#fff;font:700 .95rem "Courier Prime",monospace;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:.15s}
     .sym-btn:hover{background:var(--gold);color:var(--navy);border-color:var(--gold);transform:translateY(-1px)}
     .sym-btn:active{transform:translateY(0)}
-
-    /* GARIS BILANGAN INTERAKTIF */
     .nl-wrapper{background:#fff;border:2px solid #d7c5a7;border-radius:10px;padding:14px;margin:10px 0}
     .nl-bar{position:relative;height:4px;background:var(--navy);margin:34px 16px 26px;border-radius:2px}
     .nl-bar:before,.nl-bar:after{content:"";position:absolute;top:-5px;border-top:7px solid transparent;border-bottom:7px solid transparent}
@@ -120,19 +128,13 @@
     .nl-sign-btn.pos{background:#dcfce7;border-color:#16a34a;color:#15803d}
     .nl-sign-btn.neg{background:#fee2e2;border-color:#dc2626;color:#b91c1c}
     .nl-shade{position:absolute;top:-3px;height:10px;background:rgba(47,141,104,0.35);border-radius:4px}
-
-    /* TABEL TITIK BANTU MISI 2 */
     .helper-table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;border:2px solid #d7c5a7;font-size:.78rem}
     .helper-table th{background:var(--navy);color:#fff;padding:7px 4px;font-family:"Courier Prime",monospace;text-align:center;white-space:nowrap}
     .helper-table td{border:1px solid #d7c5a7;padding:5px 4px;text-align:center;font-weight:700}
     .helper-table input{padding:5px 4px!important;text-align:center;font-size:.78rem;border-width:1.5px;min-width:58px}
-
-    /* UPLOAD BOX LANGSUNG */
     .upload-dropzone{border:2px dashed #1B2A41;background:#fff;border-radius:10px;padding:18px;text-align:center;transition:.2s;cursor:pointer}
     .upload-dropzone:hover{background:#fdf8ec;border-color:var(--gold)}
     .preview-img{max-height:240px;margin:12px auto 0;border-radius:8px;border:2px solid #d7c5a7;display:none}
-
-    /* DIAGNOSTIK JAWABAN SALAH */
     .diag-item{border-radius:10px;padding:12px 14px;margin-bottom:10px;border-left:5px solid #cbd5e1;background:#fff}
     .diag-item.ok{border-left-color:#16a34a;background:#f0fdf4}
     .diag-item.partial{border-left-color:#d97706;background:#fffbeb}
@@ -141,14 +143,12 @@
     .diag-badge.ok{background:#dcfce7;color:#15803d}
     .diag-badge.partial{background:#fef3c7;color:#b45309}
     .diag-badge.bad{background:#fee2e2;color:#b91c1c}
-
-    /* KARTU MOTIVASI & DOA PENUTUP */
     .motivation-card{background:linear-gradient(135deg,#101d30,#1B2A41);color:#fff;border:3px solid var(--gold);border-radius:14px;padding:24px;margin-top:20px;text-align:center;box-shadow:0 10px 25px rgba(27,42,65,.2)}
-    .prayer-slot{background:#fffaf0;border:2px dashed #c8b999;border-radius:12px;padding:20px;margin-top:18px;text-align:center}
+    .bib-list{padding-left:24px;text-indent:-24px;margin:0}
+    .bib-list li{margin-bottom:6px;line-height:1.5}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  
   <script>
     window.MathJax = {
       tex: {
@@ -182,7 +182,6 @@
     </nav>
    </header>
    <main>
-    <!-- SAMPUL -->
     <section id="cover" class="page active">
      <div class="canva-panel cover-sheet" style="background: linear-gradient(135deg, rgb(16, 29, 48), rgb(27, 42, 65));">
       <div class="cover-inner">
@@ -197,58 +196,74 @@
         <div class="identity-card">
          <h2>IDENTITAS AGEN DETEKTIF</h2>
          <div class="identity-grid">
-          <div><label for="namaSiswa">Nama siswa <span class="required">*</span></label><input id="namaSiswa" type="text" placeholder="Contoh: Siti Nurhaliza"></div>
-          <div><label for="kelasSiswa">Kelas <span class="required">*</span></label><input id="kelasSiswa" type="text" placeholder="Contoh: X-A"></div>
-          <div><label for="absenSiswa">No. Absen</label><input id="absenSiswa" type="text" placeholder="Contoh: 12"></div>
-          <div><label for="tanggalSiswa">Tanggal</label><input id="tanggalSiswa" type="date"></div>
+          <div><label for="namaSiswa">Nama Mahasiswa <span class="required">*</span></label><input id="namaSiswa" type="text" placeholder="Contoh: Siti Nurhaliza"></div>
+          <div><label for="kelasSiswa">Kelas <span class="required">*</span></label><input id="kelasSiswa" type="text" placeholder="Contoh: A1"></div>
+          <div><label for="absenSiswa">NIM <span class="required">*</span></label><input id="absenSiswa" type="text" placeholder="Contoh: 41032121240001"></div>
+          <div><label for="tanggalSiswa">Tanggal <span class="required">*</span></label><input id="tanggalSiswa" type="date" required></div>
          </div>
          <p id="identityNote" class="form-note"></p><button id="startButton" class="cta w-full mt-2" type="button">Mulai Penyelidikan</button>
         </div>
-        <p class="author">Disusun oleh: Agnia Futri Amalia</p>
-        <p class="institution">Program Studi Pendidikan Matematika, FKIP, Universitas Islam Nusantara</p>
+        <p class="author">
+          <span class="text-xs uppercase tracking-widest text-[#E0A526] block mb-1">Pengembang</span>
+          Dra. Yayu Laila Sulastri, M.Pd.<br>
+          Agnia Futri Amalia
+        </p>
+        <p class="institution">
+          Program Studi Pendidikan Matematika<br>
+          Fakultas Keguruan dan Ilmu Pendidikan<br>
+          Universitas Islam Nusantara<br>
+          2026
+        </p>
       </div>
      </div>
     </section>
 
-    <!-- KEGIATAN PENDAHULUAN -->
     <section id="intro" class="page">
      <div class="a4-sheet">
       <span class="phase-badge">KEGIATAN PENDAHULUAN</span>
-      <div class="ribbon">APERSEPSI &amp; CAPAIAN BELAJAR</div>
-      <h1 class="page-title">Pemanasan Kasus &amp; Tujuan</h1>
-
-      <!-- APERSEPSI YANG LEBIH ALAMI, TERHUBUNG DENGAN MATERI SEBELUMNYA & PERTANYAAN PEMANTIK -->
-      <article class="mission border-2 border-[#1B2A41] bg-[#fdf8ec]">
-        <h2>🧠 Apersepsi: Mengapa Tidak Semua Jawaban Aljabar Bisa Diterima?</h2>
-        <div class="text-sm text-slate-800 space-y-2.5 leading-relaxed">
-          <p class="m-0">Pada materi fungsi dan persamaan sebelumnya (seperti fungsi linear dan kuadrat), nilai variabel $x$ bebas dimasukkan angka berapa pun. Ketika dua grafik digambarkan pada bidang Kartesius, setiap penyelesaian aljabar dari persamaan $f(x) = g(x)$ pasti berkorespondensi langsung dengan <strong>titik potong</strong> kedua grafiknya.</p>
-          <p class="m-0">Namun, aturan main berubah ketika variabel $x$ berada di dalam tanda akar kuadrat—seperti pada fungsi $y_1 = \sqrt{x^2 - 4}$ dan $y_2 = \sqrt{x + 2}$. Karena dalam bilangan real tidak ada hasil akar kuadrat dari bilangan negatif, setiap kurva akar memiliki <strong>batas awal kemunculan (domain)</strong> dan tidak muncul di sembarang tempat pada bidang Kartesius.</p>
-          <div class="bg-white border-l-4 border-[#C0392B] p-3 rounded text-xs font-semibold text-slate-700 mt-2">
-            🕵️ <strong>Pertanyaan Pemantik Kasus:</strong> Jika persamaan $\sqrt{x^2 - 4} = \sqrt{x + 2}$ diselesaikan dengan cara mengkuadratkan kedua ruas, kita memperoleh dua calon nilai $x$. Apakah kedua nilai $x$ tersebut benar-benar merupakan titik temu kedua kurva di bidang Kartesius, atau ada salah satu nilai $x$ yang berada di luar daerah definisi kurvanya? Mari kita selidiki!
+      <div class="ribbon">CAPAIAN BELAJAR &amp; APERSEPSI</div>
+      <h1 class="page-title">Pengantar Penyelidikan</h1>
+      <div class="space-y-3 mt-4">
+        <details class="cp-accordion">
+          <summary><span>📌 Capaian Pembelajaran Mata Kuliah (CPMK)</span><span class="cp-hint"></span></summary>
+          <div class="cp-body">
+            <ul class="pl-5 m-0 mt-3 space-y-1.5 list-disc text-sm text-slate-700">
+              <li>Mahasiswa mampu memahami dan menyelesaikan masalah persamaan kuadrat, irasional, pecah, eksponen, logaritma, dan nilai mutlak dengan kritis.</li>
+              <li>Mahasiswa mampu menggambarkan grafik berbagai fungsi baik manual maupun dengan bantuan teknologi (GeoGebra).</li>
+            </ul>
           </div>
-        </div>
-      </article>
-
-      <!-- TUJUAN PEMBELAJARAN & INDIKATOR CAPAIAN -->
-      <article class="mission mt-4">
-        <h2>🎯 Tujuan Pembelajaran &amp; Indikator Capaian</h2>
-        <div class="grid2 mt-2 text-sm">
-          <div class="bg-white p-3.5 rounded-lg border border-[#d7c5a7]">
-            <h3 class="font-bold text-[#1B2A41] m-0 mb-1.5">Tujuan Pembelajaran</h3>
-            <p class="m-0 text-slate-700 leading-relaxed">Melalui model pembelajaran <em>Predict-Observe-Explain (POE)</em> berbantuan GeoGebra dan AI Socratic Tutor, peserta didik mampu menentukan himpunan penyelesaian persamaan irasional secara aljabar maupun geometris serta mengidentifikasi syarat domain bentuk akar secara tepat.</p>
+        </details>
+        <details class="cp-accordion">
+          <summary><span>📌 Sub-CPMK</span><span class="cp-hint"></span></summary>
+          <div class="cp-body">
+            <ul class="pl-5 m-0 mt-3 space-y-1.5 list-disc text-sm text-slate-700">
+              <li>Mahasiswa mampu memahami dan menyelesaikan masalah persamaan kuadrat, irasional, dan pecah secara kritis.</li>
+              <li>Mahasiswa mampu menggambarkan grafik fungsi kuadrat, irasional dan pecah baik manual maupun dengan bantuan teknologi (GeoGebra).</li>
+            </ul>
           </div>
-          <div class="bg-white p-3.5 rounded-lg border border-[#d7c5a7]">
-            <h3 class="font-bold text-[#1B2A41] m-0 mb-1.5">Indikator Capaian Kompetensi</h3>
-            <ol class="pl-4 m-0 space-y-1 list-decimal text-slate-700">
-              <li>Menentukan irisan syarat domain pertidaksamaan bentuk akar menggunakan garis bilangan.</li>
-              <li>Melukis sketsa grafik fungsi irasional secara manual melalui uji titik bantu koordinat.</li>
-              <li>Memverifikasi titik potong grafik fungsi irasional melalui eksplorasi GeoGebra.</li>
-              <li>Menyimpulkan hubungan antara penyelesaian aljabar dan titik potong grafik fungsi irasional.</li>
-            </ol>
+        </details>
+        <details class="cp-accordion">
+          <summary><span>📌 Indikator</span><span class="cp-hint"></span></summary>
+          <div class="cp-body">
+            <ul class="pl-5 m-0 mt-3 space-y-1.5 list-disc text-sm text-slate-700">
+              <li>Mampu menyelesaikan persamaan irasional.</li>
+              <li>Mampu menggambar grafik fungsi irasional.</li>
+            </ul>
           </div>
-        </div>
-      </article>
-
+        </details>
+        <details class="cp-accordion" style="border-color: #1B2A41; background: #fdf8ec;">
+          <summary><span>🧠 Apersepsi: Mengapa Tidak Semua Jawaban Aljabar Bisa Diterima?</span><span class="cp-hint"></span></summary>
+          <div class="cp-body" style="border-top-color: #1B2A4140;">
+            <div class="text-sm text-slate-800 space-y-2.5 leading-relaxed mt-3">
+              <p class="m-0">Pada materi fungsi dan persamaan sebelumnya (seperti fungsi linear dan kuadrat), nilai variabel $x$ bebas dimasukkan angka berapa pun. Ketika dua grafik digambarkan pada bidang Kartesius, setiap penyelesaian aljabar dari persamaan $f(x) = g(x)$ pasti berkorespondensi langsung dengan <strong>titik potong</strong> kedua grafiknya.</p>
+              <p class="m-0">Namun, aturan main berubah ketika variabel $x$ berada di dalam tanda akar kuadrat—seperti pada fungsi $y_1 = \sqrt{x^2 - 4}$ dan $y_2 = \sqrt{x + 2}$. Karena dalam bilangan real tidak ada hasil akar kuadrat dari bilangan negatif, setiap kurva akar memiliki <strong>batas awal kemunculan (domain)</strong> dan tidak muncul di sembarang tempat pada bidang Kartesius.</p>
+              <div class="bg-white border-l-4 border-[#C0392B] p-3 rounded text-xs font-semibold text-slate-700 mt-2">
+                🕵️ <strong>Pertanyaan Pemantik Kasus:</strong> Jika persamaan $\sqrt{x^2 - 4} = \sqrt{x + 2}$ diselesaikan dengan cara mengkuadratkan kedua ruas, kita memperoleh dua calon nilai $x$. Apakah kedua nilai $x$ tersebut benar-benar merupakan titik temu kedua kurva di bidang Kartesius, atau ada salah satu nilai $x$ yang berada di luar daerah definisi kurvanya? Mari kita selidiki!
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
       <div class="save-row">
        <button class="secondary" data-go="cover" type="button">← Kembali ke Sampul</button>
        <button class="cta" data-go="guide" type="button">Lanjut ke Petunjuk Penyelidikan →</button>
@@ -256,12 +271,10 @@
      </div>
     </section>
 
-    <!-- PETUNJUK PENYELIDIKAN -->
     <section id="guide" class="page">
      <div class="a4-sheet">
       <div class="ribbon">BRIEFING OPERASIONAL</div>
       <h1 class="page-title">Petunjuk Penyelidikan</h1>
-      
       <div class="grid2 gap-6 mt-4">
         <div>
          <h2 class="section-title text-[#1B2A41]">Alur Investigasi (POE)</h2>
@@ -288,6 +301,7 @@
            <li>Tahap berikutnya akan terbuka otomatis setelah kamu melengkapi dan menyimpan tahap sebelumnya.</li>
            <li>Gunakan <strong>Bilah Simbol Matematika</strong> di bagian bawah layar untuk mengetik simbol seperti <code>√</code>, <code>≤</code>, <code>≥</code>, atau <code>x²</code> dengan mudah.</li>
            <li>Pada <strong>Misi 2</strong>, gunakan tabel titik bantu yang tersedia untuk mempermudah melukis grafik di kertas berpetak/buku catatan, lalu unggah fotonya.</li>
+           <li><strong>Perhatian (Aturan 1 Hari):</strong> Setelah kamu menekan tombol simpan Putusan &amp; melihat Skor Progres, seluruh jawaban akan <strong>dikunci dalam Mode Baca Saja selama 1 hari</strong>. Kamu tidak dapat mengubah atau mengulang jawaban di hari yang sama (tetapi tetap dapat membuka ulang soal untuk belajar). Jika perlu perbaikan, kamu baru dapat mencoba kembali keesokan harinya.</li>
           </ul>
          </div>
          <div class="mt-6 space-y-2">
@@ -299,7 +313,6 @@
      </div>
     </section>
 
-    <!-- KEGIATAN INTI - TAHAP 1: PREDICT -->
     <section id="predict" class="page">
      <div class="a4-sheet">
       <span class="phase-badge">KEGIATAN INTI</span>
@@ -310,54 +323,41 @@
        <div class="text-center font-bold text-2xl my-3 type">$$\sqrt{x^2 - 4} = \sqrt{x + 2}$$</div>
        <p class="leading-relaxed text-sm">🕵️ Terjadi duplikasi bukti! Dua ekspresi akar kuadrat ditemukan bernilai sama. Tugasmu, Agen: uji daerah aman pada garis bilangan, selesaikan secara aljabar, lukis kurva fungsinya melalui uji titik bantu, dan rumuskan dugaan titik potong sebelum membuka GeoGebra!</p>
       </div>
-
-      <!-- MISI 1 + GARIS BILANGAN INTERAKTIF -->
       <article class="mission">
-       <h2>Misi 1: Pemeriksaan Syarat Domain &amp; Analisis Aljabar</h2>
-       
+       <h2>Misi 1: Pemeriksaan Syarat Domain Persamaan &amp; Analisis Aljabar</h2>
        <label>a. Uji Tanda Garis Bilangan Interaktif (Klik tombol <code>?</code> untuk mengubah tanda <code>+</code> / <code>-</code>):</label>
        <p class="text-xs text-slate-600 m-0 mb-2">Uji titik di setiap selang untuk syarat Akar 1: $x^2 - 4 \ge 0 \implies (x - 2)(x + 2) \ge 0$.</p>
-       
        <div class="nl-wrapper">
         <div class="text-xs font-bold text-[#1B2A41] mb-1">1) Garis Bilangan Syarat Akar 1 ($x^2 - 4 \ge 0$):</div>
         <div class="nl-bar">
-          <div class="nl-dot" style="left:33%"></div>
-          <div class="nl-label" style="left:33%">-2</div>
-          <div class="nl-dot" style="left:67%"></div>
-          <div class="nl-label" style="left:67%">2</div>
-          
+          <div class="nl-dot" style="left:33%"></div><div class="nl-label" style="left:33%">-2</div>
+          <div class="nl-dot" style="left:67%"></div><div class="nl-label" style="left:67%">2</div>
           <button type="button" class="nl-sign-btn" data-nl="nl_akar1_kiri" style="left:16.5%">?</button>
           <button type="button" class="nl-sign-btn" data-nl="nl_akar1_tengah" style="left:50%">?</button>
           <button type="button" class="nl-sign-btn" data-nl="nl_akar1_kanan" style="left:83.5%">?</button>
         </div>
-
         <div class="text-xs font-bold text-[#1B2A41] mt-6 mb-1">2) Garis Bilangan Syarat Akar 2 ($x + 2 \ge 0$):</div>
         <div class="nl-bar">
-          <div class="nl-dot" style="left:33%"></div>
-          <div class="nl-label" style="left:33%">-2</div>
+          <div class="nl-dot" style="left:33%"></div><div class="nl-label" style="left:33%">-2</div>
           <div class="nl-shade" style="left:33%;width:67%"></div>
           <button type="button" class="nl-sign-btn" data-nl="nl_akar2_kiri" style="left:16.5%">?</button>
           <button type="button" class="nl-sign-btn" data-nl="nl_akar2_kanan" style="left:66.5%">?</button>
         </div>
         <p class="text-xs font-bold text-slate-600 m-0 mt-1">💡 Petunjuk: Klik setiap tombol <code>?</code> di atas garis bilangan untuk menandai selang positif (+) atau negatif (-).</p>
        </div>
-
        <p class="text-sm mt-3">Syarat Akar 1 ($x^2 - 4 \ge 0$): $x \le$ <input id="misi1a_syarat1" data-field="misi1a_syarat1" class="inline-input" type="text" placeholder="..."> atau $x \ge$ <input id="misi1a_syarat1_b" data-field="misi1a_syarat1_b" class="inline-input" type="text" placeholder="..."></p>
        <p class="text-sm mt-2">Syarat Akar 2 ($x + 2 \ge 0$): $x \ge$ <input id="misi1a_syarat2" data-field="misi1a_syarat2" class="inline-input" type="text" placeholder="..."></p>
        <p class="text-sm mt-2 font-bold">Irisan Syarat Keseluruhan (Daerah Valid $x$): $x =$ <input id="misi1a_irisan" data-field="misi1a_irisan" class="inline-input" type="text" placeholder="..."> atau $x \ge$ <input id="misi1a_irisan_b" data-field="misi1a_irisan_b" class="inline-input" type="text" placeholder="..."></p>
-       
        <label class="mt-4">b. Perburuan Tersangka (Penyelesaian Aljabar):</label>
+       <p class="text-xs text-slate-700 bg-[#fdf8ec] border-l-4 border-[#E0A526] px-3 py-1.5 rounded m-0 mb-2">💡 <strong>Catatan:</strong> Ubah sementara bentuk akar menjadi persamaan aljabar biasa (dengan mengkuadratkan kedua ruas) untuk mencari titik batas / calon tersangka.</p>
        <p class="text-sm">1) Kuadratkan kedua ruas: $x^2 - 4 =$ <input id="misi1b_kuadrat" data-field="misi1b_kuadrat" class="inline-input" type="text" placeholder="..."></p>
        <p class="text-sm mt-1">2) Persamaan kuadrat baku: $x^2 - x -$ <input id="misi1b_persamaan" data-field="misi1b_persamaan" class="inline-input" type="text" placeholder="..."> $= 0$</p>
-       <p class="text-sm mt-1">3) Faktorkan: $(x -$ <input id="misi1b_faktor" data-field="misi1b_faktor" class="inline-input" type="text" placeholder="..."> $)(x + 2) = 0$</p>
+       <p class="text-sm mt-1">3) Faktorkan: $(x -$ <input id="misi1b_faktor" data-field="misi1b_faktor" class="inline-input" type="text" placeholder="..."> $)(x +$ <input id="misi1b_faktor2" data-field="misi1b_faktor2" class="inline-input" type="text" placeholder="..."> $) = 0$</p>
        <p class="text-sm mt-1 font-bold">4) Calon Tersangka: $x_1 =$ <input id="misi1b_tersangka" data-field="misi1b_tersangka" class="inline-input" type="text" placeholder="..."> atau $x_2 =$ <input id="misi1b_tersangka2" data-field="misi1b_tersangka2" class="inline-input" type="text" placeholder="..."></p>
       </article>
-
-      <!-- MISI 2: TABEL TITIK BANTU (-4 SAMPAI 5) & MELUKIS GRAFIK MANUAL -->
       <article class="mission">
        <h2>Misi 2: Uji Titik Bantu &amp; Melukis Bukti Grafik Manual</h2>
        <p class="text-sm mb-2">Gunakan tabel uji titik bantu dari <strong>$x = -4$ sampai $x = 5$</strong> di bawah ini agar kedua cabang kurva <strong>$y_1 = \sqrt{x^2 - 4}$</strong> dan kurva <strong>$y_2 = \sqrt{x + 2}$</strong> terlihat utuh saat digambar!</p>
-       
        <div class="bg-[#fdf8ec] border border-[#e0a526] rounded-lg p-3.5 text-xs text-slate-800 space-y-2 mb-3">
          <div class="font-bold text-[#1B2A41] text-sm">📐 Panduan Praktis Menggambar Grafik (Tanpa Harus Hafal Rumus):</div>
          <ol class="list-decimal pl-5 m-0 space-y-1">
@@ -368,65 +368,34 @@
            <li><strong>Lingkari Titik Temu:</strong> Tandai titik tempat kurva $y_1$ dan $y_2$ bertemu atau berpotongan pada gambarmu.</li>
          </ol>
        </div>
-
        <label class="font-bold text-[#1B2A41] mb-1">Tabel Uji Titik Bantu (Isi angka desimal/akar atau tulis "Error" jika di dalam akar negatif):</label>
        <div class="overflow-x-auto mb-3">
          <table class="helper-table">
            <thead>
-             <tr>
-               <th>Fungsi / $x$</th>
-               <th>$x = -4$</th>
-               <th>$x = -3$</th>
-               <th>$x = -2$</th>
-               <th>$x = -1$</th>
-               <th>$x = 0$</th>
-               <th>$x = 2$</th>
-               <th>$x = 3$</th>
-               <th>$x = 4$</th>
-               <th>$x = 5$</th>
-             </tr>
+             <tr><th>Fungsi / $x$</th><th>$x = -4$</th><th>$x = -3$</th><th>$x = -2$</th><th>$x = -1$</th><th>$x = 0$</th><th>$x = 2$</th><th>$x = 3$</th><th>$x = 4$</th><th>$x = 5$</th></tr>
            </thead>
            <tbody>
              <tr>
                <td class="bg-[#fffaf0] text-[#C0392B] whitespace-nowrap">$y_1 = \sqrt{x^2 - 4}$</td>
-               <td><input type="text" data-field="tbl_y1_m4" placeholder="... / Error"></td>
-               <td><input type="text" data-field="tbl_y1_m3" placeholder="... / Error"></td>
-               <td><input type="text" data-field="tbl_y1_m2" placeholder="... / Error"></td>
-               <td><input type="text" data-field="tbl_y1_m1" placeholder="... / Error"></td>
-               <td><input type="text" data-field="tbl_y1_0" placeholder="... / Error"></td>
-               <td><input type="text" data-field="tbl_y1_2" placeholder="... / Error"></td>
-               <td><input type="text" data-field="tbl_y1_3" placeholder="... / Error"></td>
-               <td><input type="text" data-field="tbl_y1_4" placeholder="... / Error"></td>
-               <td><input type="text" data-field="tbl_y1_5" placeholder="... / Error"></td>
+               <td><input type="text" data-field="tbl_y1_m4" placeholder="... / Error"></td><td><input type="text" data-field="tbl_y1_m3" placeholder="... / Error"></td><td><input type="text" data-field="tbl_y1_m2" placeholder="... / Error"></td><td><input type="text" data-field="tbl_y1_m1" placeholder="... / Error"></td><td><input type="text" data-field="tbl_y1_0" placeholder="... / Error"></td><td><input type="text" data-field="tbl_y1_2" placeholder="... / Error"></td><td><input type="text" data-field="tbl_y1_3" placeholder="... / Error"></td><td><input type="text" data-field="tbl_y1_4" placeholder="... / Error"></td><td><input type="text" data-field="tbl_y1_5" placeholder="... / Error"></td>
              </tr>
              <tr>
                <td class="bg-[#fffaf0] text-[#1B2A41] whitespace-nowrap">$y_2 = \sqrt{x + 2}$</td>
-               <td><input type="text" data-field="tbl_y2_m4" placeholder="... / Error"></td>
-               <td><input type="text" data-field="tbl_y2_m3" placeholder="... / Error"></td>
-               <td><input type="text" data-field="tbl_y2_m2" placeholder="... / Error"></td>
-               <td><input type="text" data-field="tbl_y2_m1" placeholder="... / Error"></td>
-               <td><input type="text" data-field="tbl_y2_0" placeholder="... / Error"></td>
-               <td><input type="text" data-field="tbl_y2_2" placeholder="... / Error"></td>
-               <td><input type="text" data-field="tbl_y2_3" placeholder="... / Error"></td>
-               <td><input type="text" data-field="tbl_y2_4" placeholder="... / Error"></td>
-               <td><input type="text" data-field="tbl_y2_5" placeholder="... / Error"></td>
+               <td><input type="text" data-field="tbl_y2_m4" placeholder="... / Error"></td><td><input type="text" data-field="tbl_y2_m3" placeholder="... / Error"></td><td><input type="text" data-field="tbl_y2_m2" placeholder="... / Error"></td><td><input type="text" data-field="tbl_y2_m1" placeholder="... / Error"></td><td><input type="text" data-field="tbl_y2_0" placeholder="... / Error"></td><td><input type="text" data-field="tbl_y2_2" placeholder="... / Error"></td><td><input type="text" data-field="tbl_y2_3" placeholder="... / Error"></td><td><input type="text" data-field="tbl_y2_4" placeholder="... / Error"></td><td><input type="text" data-field="tbl_y2_5" placeholder="... / Error"></td>
              </tr>
            </tbody>
          </table>
        </div>
-
        <label for="sketsaUpload" class="font-bold text-[#1B2A41]">Unggah Foto Hasil Lukisan Grafikmu di Sini (Format JPG/PNG):</label>
-       <div class="upload-dropzone mt-1" onclick="document.getElementById('sketsaUpload').click()">
+       <div class="upload-dropzone mt-1" onclick="if(isLocked){ alert('Kamu sudah menyelesaikan penyelidikan hari ini. Foto sketsa tidak dapat diubah hari ini.'); } else { document.getElementById('sketsaUpload').click(); }">
          <input id="sketsaUpload" type="file" accept="image/*" class="hidden">
          <div class="text-2xl mb-1">📸</div>
          <div id="uploadLabel" class="font-bold text-sm text-[#1B2A41]">Klik di sini untuk memilih foto sketsa grafik dari perangkatmu</div>
-         <div class="text-xs text-slate-500 mt-1">Foto otomatis dinamai sesuai Nama &amp; Kelasmu dan tersimpan langsung ke Google Drive guru.</div>
+         <div class="text-xs text-slate-500 mt-1">Foto otomatis dinamai sesuai <strong>Kelas_NamaMahasiswa_NIM</strong> dan tersimpan langsung ke Google Drive dosen.</div>
          <img id="sketsaPreview" class="preview-img" alt="Pratinjau Sketsa Grafik">
        </div>
        <p id="uploadFileName" class="text-xs font-bold text-[#2f8d68] mt-2 m-0"></p>
       </article>
-
-      <!-- MISI 3: RUMUSKAN DUGAAN -->
       <article class="mission">
        <h2>Misi 3: Rumuskan Dugaan Titik Potong</h2>
        <p class="font-bold text-sm">Berdasarkan tabel uji titik dan sketsa grafik manual yang telah kamu buat pada Misi 2:</p>
@@ -437,7 +406,6 @@
        <label class="mt-2">c. Apakah calon tersangka hasil penyelesaian aljabar di Misi 1b cocok dengan titik potong pada sketsa grafikmu?</label>
        <select id="misi3_cocok" data-field="misi3_cocok"><option value="">Pilih</option><option>Ya</option><option>Tidak</option></select>
       </article>
-
       <div class="save-row">
        <span class="seal">KUNCI DUGAAN</span>
        <div><span id="predictStatus" class="status mr-2"></span><button id="savePredict" class="cta" type="button">Kunci Dugaan &amp; Lanjut ke Olah TKP GeoGebra →</button></div>
@@ -445,45 +413,43 @@
      </div>
     </section>
 
-    <!-- KEGIATAN INTI - TAHAP 2: OBSERVE -->
     <section id="observe" class="page">
      <div class="a4-sheet lab-sheet">
       <span class="phase-badge" style="background:var(--gold);color:var(--navy)">KEGIATAN INTI</span>
       <div class="ribbon">TAHAP 2: OBSERVE</div>
       <h1 class="page-title">Olah TKP GeoGebra</h1>
       <p class="text-sm">🔍 Bukti grafik digital telah siap. Eksplorasi langsung grafik interaktif di bawah ini untuk mengonfirmasi titik potongnya!</p>
-      
-      <!-- PETUNJUK MEMBESARKAN & NAVIGASI GEOGEBRA -->
       <div class="ggb-toolbar">
         <div class="text-xs text-slate-100 leading-relaxed max-w-xl">
           <strong>🔎 Petunjuk Tampilan GeoGebra:</strong>
           <ul class="list-disc pl-4 m-0 mt-1 space-y-0.5 text-slate-200">
-            <li>Klik tombol <strong>Layar Penuh (Fullscreen)</strong> di samping kanan untuk memperbesar kanvas GeoGebra selebar layar.</li>
-            <li><strong>Perbesar / Perkecil (Zoom):</strong> Putar <em>scroll</em> mouse atau cubit layar (<em>pinch-to-zoom</em>) di area grafik agar skala $-3$ sampai $5$ terlihat jelas.</li>
-            <li><strong>Geser Grafik:</strong> Klik dan tahan area kosong pada bidang koordinat lalu seret ke posisi yang diinginkan.</li>
-            <li><strong>Sembunyikan Panel Kiri:</strong> Klik ikon kalkulator (<code>Algebra</code>) di sisi kiri jika ingin memperlebar area grafik.</li>
+            <li>Klik <strong>Perbesar Layar Penuh</strong> (berfungsi di Laptop maupun HP) atau putar HP ke posisi mendatar (<em>landscape</em>) agar grafik lebih luas.</li>
+            <li><strong>Sembunyikan Panel Kiri:</strong> Di HP, ketuk ikon kalkulator kecil di pojok kiri bawah kotak GeoGebra untuk menutup panel Aljabar sehingga grafik tampil 100% penuh.</li>
+            <li><strong>Zoom &amp; Geser:</strong> Cubit layar (<em>pinch</em>) atau putar <em>scroll</em> mouse untuk memperbesar area sekitar $x = -2$ sampai $x = 3$.</li>
           </ul>
         </div>
-        <button id="ggbFullscreenBtn" type="button" class="fs-btn">⛶ Perbesar Layar Penuh</button>
+        <div class="flex gap-2 flex-wrap">
+          <button id="ggbFullscreenBtn" type="button" class="fs-btn">⛶ Perbesar Layar Penuh</button>
+          <a href="https://www.geogebra.org/calculator/drg2nq7s" target="_blank" rel="noopener" class="fs-btn" style="background:#fffdf7;text-decoration:none">↗ Buka Tab Penuh</a>
+        </div>
       </div>
-
-      <div id="ggbContainer" class="embed-container ggb-large">
+      <button id="ggbCloseFsFloating" type="button" class="fs-floating-close">✕ Tutup Layar Penuh</button>
+      <div id="ggbContainer" class="embed-container">
         <iframe src="https://www.geogebra.org/calculator/drg2nq7s?embed" title="Laboratorium GeoGebra Interaktif" allowfullscreen></iframe>
       </div>
-
       <article class="mission mt-4">
        <h2>Misi 4: Verifikasi &amp; Eksplorasi Slider GeoGebra</h2>
        <p class="text-sm">Amati kurva <strong>$y_1 = \sqrt{x^2 - 4}$</strong> (Warna Merah) dan kurva <strong>$y_2 = \sqrt{x + 2}$</strong> (Warna Biru). Geser Slider $a$ ke koordinat tersangka:</p>
        <div class="grid2 mt-2">
         <div>
          <label>Saat $x = -2$:</label>
-         <input id="misi4_xneg2_val" data-field="misi4_xneg2_val" type="text" placeholder="Contoh: y1 = 0 dan y2 = 0">
+         <input id="misi4_xneg2_val" data-field="misi4_xneg2_val" type="text" placeholder="Tuliskan nilai y₁ = ... dan y₂ = ...">
          <label class="mt-1">Apakah kedua kurva menempel di titik pangkal yang sama?</label>
          <select id="misi4_xneg2_menempel" data-field="misi4_xneg2_menempel"><option value="">Pilih</option><option>Ya</option><option>Tidak</option></select>
         </div>
         <div>
          <label>Saat $x = 3$:</label>
-         <input id="misi4_x3_val" data-field="misi4_x3_val" type="text" placeholder="Contoh: y1 = √5 dan y2 = √5">
+         <input id="misi4_x3_val" data-field="misi4_x3_val" type="text" placeholder="Tuliskan nilai y₁ = ... dan y₂ = ...">
          <label class="mt-1">Apakah terjadi perpotongan kurva?</label>
          <select id="misi4_x3_potong" data-field="misi4_x3_potong"><option value="">Pilih</option><option>Ya</option><option>Tidak</option></select>
         </div>
@@ -501,26 +467,21 @@
      </div>
     </section>
 
-    <!-- KEGIATAN INTI - TAHAP 3: EXPLAIN -->
     <section id="explain" class="page">
      <div class="a4-sheet">
       <span class="phase-badge">KEGIATAN INTI</span>
       <div class="ribbon">TAHAP 3: EXPLAIN</div>
       <h1 class="page-title">Materi Konsep &amp; Interogasi AI</h1>
-      
-      <!-- MODUL KONSEP FORMAL -->
       <article class="mission border-2 border-[#E0A526] bg-[#fdf8ec] p-4 rounded-lg mb-4">
         <div class="flex items-center gap-2 mb-2">
           <span class="text-xl">📖</span>
           <h2 class="font-bold text-[#1B2A41] text-base m-0">MODUL KONSEP FORMAL: Persamaan &amp; Fungsi Irasional</h2>
         </div>
-        
         <div class="text-sm space-y-3 text-slate-800 leading-relaxed border-t border-[#e0a526]/30 pt-3 mt-2">
           <div>
             <h3 class="font-bold text-[#1B2A41] m-0 mb-1">A. Hakikat Persamaan Irasional</h3>
             <p class="m-0">Persamaan irasional adalah persamaan matematika yang memuat variabel (seperti $x$) di dalam tanda akar. Bentuk umumnya dituliskan sebagai $\sqrt{f(x)} = \sqrt{g(x)}$ atau $\sqrt{f(x)} = g(x)$. Contoh: $\sqrt{x^2 - 4} = \sqrt{x + 2}$. Perhatikan bahwa persamaan seperti $x\sqrt{3} = 5$ <em>bukan</em> persamaan irasional karena variabel $x$ berada di luar tanda akar.</p>
           </div>
-
           <div>
             <h3 class="font-bold text-[#1B2A41] m-0 mb-1">B. Syarat Keamanan Utama (Domain Real)</h3>
             <p class="m-0">Dalam himpunan bilangan real, ada dua aturan mutlak yang wajib dipatuhi:</p>
@@ -529,12 +490,10 @@
               <li><strong>Bilangan di dalam akar berpangkat genap tidak boleh negatif:</strong> Agar terdefinisi secara real, fungsi di dalam akar wajib bernilai $f(x) \ge 0$ dan $g(x) \ge 0$. Irisan dari syarat inilah yang menjadi daerah asal (domain) sah penyelesaian.</li>
             </ul>
           </div>
-
           <div>
             <h3 class="font-bold text-[#1B2A41] m-0 mb-1">C. Fenomena "Akar Asing" (Extraneous Root)</h3>
             <p class="m-0">Cara paling umum menghilangkan tanda akar adalah dengan mengkuadratkan kedua ruas. Namun ingat: $a = b \implies a^2 = b^2$, tetapi kebalikannya TIDAK selalu berlaku ($a^2 = b^2 \implies a = b$ atau $a = -b$). Proses pengkuadratan ini sering memunculkan nilai $x$ "palsu" yang sebenarnya tidak memenuhi persamaan awal. Nilai palsu ini disebut <strong>Akar Asing (<em>extraneous root</em>)</strong>.</p>
           </div>
-
           <div>
             <h3 class="font-bold text-[#1B2A41] m-0 mb-1">D. Empat Langkah Penyelesaian Formal</h3>
             <ol class="list-decimal pl-5 mt-1 space-y-1">
@@ -544,15 +503,12 @@
               <li><strong>Langkah 4 (Verifikasi):</strong> Cek setiap nilai $x$ terhadap irisan syarat domain di Langkah 1 dan substitusi ke persamaan awal untuk menyeleksi akar asing.</li>
             </ol>
           </div>
-
           <div>
             <h3 class="font-bold text-[#1B2A41] m-0 mb-1">E. Makna Visual/Geometris</h3>
             <p class="m-0">Menyelesaikan persamaan $\sqrt{f(x)} = \sqrt{g(x)}$ secara visual sama artinya dengan mencari <strong>koordinat titik potong</strong> antara grafik kurva $y_1 = \sqrt{f(x)}$ dan $y_2 = \sqrt{g(x)}$ pada bidang kartesius. Jika kedua kurva berpotongan atau menempel di titik tertentu, maka koordinat $x$ tersebut merupakan penyelesaian yang sah!</p>
           </div>
         </div>
       </article>
-
-      <!-- PENEGASAN AGEN SOCRATIC AI (TIDAK MEMBERI JAWABAN LANGSUNG) -->
       <div class="inspector mb-4">
        <div class="detective"><div class="hat"></div><div class="face"><span class="eye a"></span><span class="eye b"></span><span class="moustache"></span></div><div class="coat"></div></div>
        <div>
@@ -562,22 +518,17 @@
         </div>
        </div>
       </div>
-      
-      <!-- CHATBOT AI BOTPRESS -->
       <div class="embed-container" style="height:500px;">
         <iframe src="https://cdn.botpress.cloud/webchat/v5.0/shareable.html?configUrl=https://files.bpcontent.cloud/2026/10/07/06/20261007062343-KC46QV6R.json" title="Chatbot Inspektur Akar" allow="microphone"></iframe>
       </div>
-      
-      <!-- MISI 5: REFLEKSI & KESIMPULAN -->
       <article class="mission mt-4">
        <h2>Misi 5: Refleksi &amp; Kesimpulan Penyelidikan</h2>
        <div class="mt-2">
         <label class="font-bold text-[#1B2A41]">Kesimpulan Penyelidikan:</label>
         <p class="text-xs text-slate-600 m-0 mb-2">Bandingkan pemahaman awalmu dari hasil olah TKP GeoGebra &amp; diskusi Socratic AI dengan Modul Konsep Formal di atas. Tuliskan kesimpulan utamamu mengapa $x = -2$ dan $x = 3$ keduanya merupakan penyelesaian yang sah!</p>
-        <textarea id="misi5_diskusi1" data-field="misi5_diskusi1" placeholder="Contoh: Setelah mengecek GeoGebra, berdiskusi dengan Agen Socratic AI, dan membaca modul materi formal, saya menyimpulkan bahwa kedua nilai x sah karena memenuhi irisan domain dan membentuk titik potong/tempel pada grafik..."></textarea>
+        <textarea id="misi5_diskusi1" data-field="misi5_diskusi1" placeholder="Tuliskan kesimpulanmu sendiri di sini: jelaskan hubungan antara syarat domain, hasil pengamatan grafik di GeoGebra, dan diskusi bersama Agen Socratic AI..."></textarea>
        </div>
       </article>
-      
       <div class="save-row">
        <button class="secondary" data-go="observe" type="button">← Sebelumnya</button>
        <div><span id="explainStatus" class="status mr-2"></span><button id="saveExplain" class="cta" type="button">Lanjut ke Lembar Putusan →</button></div>
@@ -585,23 +536,19 @@
      </div>
     </section>
 
-    <!-- LEMBAR PUTUSAN -->
     <section id="verdict" class="page">
      <div class="a4-sheet">
       <span class="phase-badge">KEGIATAN INTI</span>
       <div class="ribbon">LEMBAR PUTUSAN</div>
       <h1 class="page-title">Lembar Putusan Akhir</h1>
-      <p class="type text-[#C0392B] font-bold text-sm">BERKAS AKHIR • ISI BERDASARKAN BUKTI BERSAMA INSPEKTUR AKAR</p>
-      
+      <p class="type text-[#C0392B] font-bold text-sm">BERKAS AKHIR • SETELAH DISIMPAN, JAWABAN DIKUNCI DALAM MODE BACA SAJA SELAMA 1 HARI</p>
       <article class="mission">
        <label for="misi6_alasan_sah">1. Mengapa pada kasus $\sqrt{x^2 - 4} = \sqrt{x + 2}$ kedua nilai $x$ hasil pengkuadratan ($x = -2$ dan $x = 3$) lolos sebagai penyelesaian sah?</label>
        <textarea id="misi6_alasan_sah" data-field="misi6_alasan_sah" placeholder="Jelaskan berdasarkan irisan domain dan pengujian grafik..."></textarea>
-       
        <label for="misi6_arti_visual" class="mt-3">2. Hubungan Konseptual: Menyelesaikan persamaan irasional $\sqrt{f(x)} = \sqrt{g(x)}$ secara visual sama artinya dengan mencari...</label>
        <input id="misi6_arti_visual" data-field="misi6_arti_visual" type="text" placeholder="titik ... antara grafik fungsi y1 dan y2">
-       
        <label for="misi6_hp" class="mt-3">3. Kesimpulan Himpunan Penyelesaian (HP):</label>
-       <input id="misi6_hp" data-field="misi6_hp" type="text" placeholder="HP = {-2, 3}">
+       <input id="misi6_hp" data-field="misi6_hp" type="text" placeholder="HP = {..., ...}">
        <div class="grid2 mt-4">
         <div>
          <label for="misi6_refleksi">Refleksi: Dugaan Awalku di Tahap Predict</label>
@@ -620,42 +567,56 @@
      </div>
     </section>
 
-    <!-- HALAMAN SKOR PROGRES & DIAGNOSTIK KESALAHAN -->
     <section id="scoreReview" class="page">
      <div class="a4-sheet">
       <span class="phase-badge">EVALUASI &amp; DIAGNOSTIK</span>
       <div class="ribbon">SKOR PROGRES &amp; ANALISIS JAWABAN</div>
       <h1 class="page-title">Laporan Hasil Penyelidikan</h1>
-      <p class="text-sm text-slate-700">Periksa perolehan skormu pada bagian objektif (Predict &amp; Observe) serta evaluasi letak kekeliruan jawabanmu sebelum menuju halaman Penutup.</p>
-
+      <p class="text-sm text-slate-700">Seluruh jawabanmu telah <strong>dikunci dalam Mode Baca Saja untuk hari ini</strong> dan dikirim ke dosen. Kamu tetap dapat membuka kembali halaman <strong>Predict, Observe, Explain, dan Putusan</strong> untuk belajar ulang tanpa mengubah jawaban. Jika perlu perbaikan, kamu dapat mencoba kembali keesokan harinya.</p>
       <div class="score-box">
         <div class="score-title">SKOR PENYELIDIKAN OBJEKTIF (PREDICT &amp; OBSERVE)</div>
         <div id="reviewScoreNum" class="score-num">0 / 100</div>
         <p id="reviewScoreSummary" class="text-xs text-slate-300 m-0"></p>
       </div>
-
       <article class="mission mt-4">
         <h2>📋 Rincian Pemeriksaan Jawaban &amp; Analisis Konsep</h2>
-        <p class="text-xs text-slate-600 m-0 mb-3">Jika terdapat bagian yang berstatus <strong>Perlu Perbaikan</strong> atau <strong>Sebagian Benar</strong>, baca alasan konseptualnya lalu kamu bisa kembali ke tahap terkait untuk memperbaikinya atau langsung melanjutkan ke Penutup.</p>
+        <p class="text-xs text-slate-600 m-0 mb-3">Pelajari alasan konseptual pada setiap bagian yang berstatus <strong>Perlu Perbaikan</strong> atau <strong>Sebagian Benar</strong> sebagai bahan refleksi belajarmu.</p>
         <div id="diagnosticList"></div>
       </article>
-
-      <div class="save-row">
-       <button class="secondary" data-go="verdict" type="button">← Kembali ke Putusan</button>
+      <div class="save-row justify-end">
        <button id="toClosingBtn" class="cta" type="button">Lanjut ke Halaman Penutup →</button>
       </div>
      </div>
     </section>
 
-    <!-- KEGIATAN PENUTUP (KATA-KATA MOTIVASI + SLOT DOA PENUTUP) -->
     <section id="closing" class="page">
-     <div class="a4-sheet text-center">
-      <span class="phase-badge">KEGIATAN PENUTUP</span><br>
-      <div class="stamp bg-[#2f8d68] border-[#2f8d68] text-white mt-2">MISI SELESAI</div>
-      <h1 class="page-title mt-6">Apresiasi &amp; Refleksi Akhir</h1>
-      <p class="max-w-2xl mx-auto text-base font-bold text-[#1B2A41]">🌟 Selamat, Agen! Kamu telah menuntaskan seluruh rangkaian penyelidikan Kasus Dua Bukti Kembar dengan penuh ketelitian dan rasa ingin tahu.</p>
-      
-      <!-- KARTU MOTIVASI -->
+     <div class="a4-sheet">
+      <div class="text-center">
+        <span class="phase-badge">KEGIATAN PENUTUP</span><br>
+        <div class="stamp bg-[#2f8d68] border-[#2f8d68] text-white mt-2">MISI SELESAI</div>
+        <h1 class="page-title mt-6">Apresiasi &amp; Refleksi Akhir</h1>
+        <p class="max-w-2xl mx-auto text-base font-bold text-[#1B2A41]">🌟 Selamat, Agen! Kamu telah menuntaskan seluruh rangkaian penyelidikan Kasus Dua Bukti Kembar. Jawabanmu telah tersimpan.</p>
+      </div>
+      <div class="grid2 mt-6">
+        <article class="mission m-0">
+          <h2>📌 Kesimpulan Akhir Kasus</h2>
+          <div class="text-sm text-slate-700 space-y-2 leading-relaxed">
+            <p class="m-0">Pada kasus <strong>$\sqrt{x^2 - 4} = \sqrt{x + 2}$</strong>, diperoleh <strong>Himpunan Penyelesaian $\text{HP} = \{-2, 3\}$</strong>. Keduanya sah karena:</p>
+            <ul class="pl-5 m-0 list-disc space-y-1.5">
+              <li><strong>Memenuhi Irisan Domain:</strong> Syarat Akar 1 adalah $x \le -2$ atau $x \ge 2$, dan Syarat Akar 2 adalah $x \ge -2$. Irisannya adalah <strong>$x = -2$ atau $x \ge 2$</strong>.</li>
+              <li><strong>Lolos Uji Substitusi:</strong> Saat $x = -2$, kedua ruas bernilai $\sqrt{0} = 0$. Saat $x = 3$, kedua ruas bernilai $\sqrt{5} \approx 2{,}24$.</li>
+              <li><strong>Terbukti di Grafik (GeoGebra):</strong> Kedua kurva benar-benar bertemu di dua titik, yaitu titik pangkal $(-2, 0)$ dan titik potong $(3, \sqrt{5})$.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="mission m-0">
+          <h2>🚀 Tindak Lanjut</h2>
+          <div class="text-sm text-slate-700 space-y-2 leading-relaxed">
+            <p class="m-0">Silakan pelajari <strong>materi selanjutnya</strong> sebagai persiapan pada pertemuan berikutnya.</p>
+            <p class="m-0">Bagi mahasiswa yang <strong>memerlukan perbaikan</strong>, informasi lebih lanjut terkait jadwal dan teknis perbaikan akan diinformasikan menyusul.</p>
+          </div>
+        </article>
+      </div>
       <div class="motivation-card">
         <div class="text-3xl mb-2">✨</div>
         <p class="type text-xs tracking-widest text-[#E0A526] uppercase font-bold m-0 mb-2">PESAN MOTIVASI UNTUKMU</p>
@@ -664,23 +625,22 @@
         </blockquote>
         <p class="text-xs text-[#E0A526] font-bold mt-3 m-0">— Tim Penyusun E-SOCRATIX • Pendidikan Matematika FKIP UNINUS</p>
       </div>
-
-      <!-- SLOT DOA PENUTUP -->
-      <div class="prayer-slot">
-        <p class="type text-xs font-bold text-[#1B2A41] uppercase tracking-wider m-0 mb-1">🤲 Doa Penutup Pembelajaran</p>
-        <p class="text-sm text-slate-600 italic m-0">(Ruang untuk doa penutup pembelajaran — silakan dibaca bersama sebelum mengakhiri sesi belajar)</p>
-      </div>
-      
+      <article class="mission mt-5">
+        <h2>📚 Daftar Pustaka</h2>
+        <ul class="bib-list list-none text-xs text-slate-700">
+          <li>Guntoro, S. T., &amp; Tamimuddin H, M. (2011). <em>Persamaan dan pertidaksamaan irasional</em>. PPPPTK Matematika.</li>
+          <li>Kosasih, U., Ihsan Rainal, I., &amp; Darodjat, A. (2017). <em>Aljabar Dasar</em> (A. Darodjat, Ed.). FKIP UNINUS.</li>
+          <li>Stewart, J., Redlin, L., &amp; Watson, S. (2016). <em>Precalculus: Mathematics for calculus</em> (7th ed.). Cengage Learning.</li>
+        </ul>
+      </article>
       <div class="flex justify-center gap-3 flex-wrap mt-8">
        <button class="secondary" data-go="scoreReview" type="button">← Lihat Kembali Skor Progres</button>
-       <button id="resetButton" class="danger" type="button">Ulangi Kasus</button>
       </div>
      </div>
     </section>
    </main>
   </div>
 
-  <!-- BILAH SIMBOL MATEMATIKA (EQUATION TOOLBAR) -->
   <div id="mathToolbar" class="math-toolbar hidden" role="toolbar" aria-label="Sisipkan Simbol Matematika">
     <div class="math-toolbar-inner">
       <span class="math-toolbar-label">⌨️ Simbol:</span>
@@ -699,15 +659,14 @@
     </div>
   </div>
   
-  <!-- MODAL PROFILE -->
   <div id="profileModal" class="modal">
    <div class="modal-box">
     <h2 class="section-title">Perbarui Identitas Agen</h2>
     <div class="identity-grid">
-     <div><label for="profileNama">Nama siswa *</label><input id="profileNama" type="text"></div>
+     <div><label for="profileNama">Nama Mahasiswa *</label><input id="profileNama" type="text"></div>
      <div><label for="profileKelas">Kelas *</label><input id="profileKelas" type="text"></div>
-     <div><label for="profileAbsen">No. Absen</label><input id="profileAbsen" type="text"></div>
-     <div><label for="profileTanggal">Tanggal</label><input id="profileTanggal" type="date"></div>
+     <div><label for="profileAbsen">NIM *</label><input id="profileAbsen" type="text"></div>
+     <div><label for="profileTanggal">Tanggal *</label><input id="profileTanggal" type="date" required></div>
     </div>
     <p id="profileNote" class="form-note"></p>
     <div class="modal-actions">
@@ -719,112 +678,147 @@
 
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbweiDjUcTAg7flbZB0I1fpUJYHERx8TFAHosQaTtUnD7VpZgA7FMZ5Kx9yZOr1WHchYTg/exec";
-    const STORAGE_KEY = "detektif_akar_esocratix_v7";
+    const STORAGE_PREFIX = "detektif_akar_v12_";
     
     let currentRecord = null, activePage = "cover";
     let lastFocusedInput = null;
+    let isLocked = false;
+    let lockedDate = "";
     const completedStages = { predict: false, observe: false, explain: false, verdict: false, scoreReview: false };
-    const nlSigns = {
-      nl_akar1_kiri: "",
-      nl_akar1_tengah: "",
-      nl_akar1_kanan: "",
-      nl_akar2_kiri: "",
-      nl_akar2_kanan: ""
-    };
+    const nlSigns = { nl_akar1_kiri: "", nl_akar1_tengah: "", nl_akar1_kanan: "", nl_akar2_kiri: "", nl_akar2_kanan: "" };
     let uploadedSketchBase64 = "";
     let uploadedSketchExt = "png";
-    
     const $ = selector => document.querySelector(selector);
-    
-    function profileValues(){
-      return {
-        nama_siswa: $("#namaSiswa").value.trim(),
-        kelas: $("#kelasSiswa").value.trim(),
-        no_absen: $("#absenSiswa").value.trim(),
-        tanggal: $("#tanggalSiswa").value
-      };
-    }
 
-    // MEMBUAT NAMA FILE OTOMATIS BERDASARKAN NAMA & KELAS PENGISI
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    }
+    function lockDateInputsToToday() {
+      const today = getTodayStr();
+      ["tanggalSiswa", "profileTanggal"].forEach(id => {
+        const el = $("#" + id);
+        if (!el) return;
+        el.min = today; el.max = today;
+        if (!el.value) el.value = today;
+      });
+    }
+    function getStudentKey(nama, kelas, nim) {
+      const k = String(kelas || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_");
+      const n = String(nama || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_");
+      const a = String(nim || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_");
+      return `${STORAGE_PREFIX}${k}_${n}_${a}`;
+    }
+    function profileValues(){
+      return { nama_siswa: $("#namaSiswa").value.trim(), kelas: $("#kelasSiswa").value.trim(), no_absen: $("#absenSiswa").value.trim(), tanggal: $("#tanggalSiswa").value };
+    }
     function buildFormattedSketchName() {
       const p = profileValues();
-      const safeName = (p.nama_siswa || "Siswa").replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "");
-      const safeKelas = (p.kelas || "Kelas").replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "");
-      const safeAbsen = p.no_absen ? `_Absen${p.no_absen.replace(/[^a-zA-Z0-9]+/g, "")}` : "";
-      return `Sketsa_${safeName}_${safeKelas}${safeAbsen}.${uploadedSketchExt || "png"}`;
+      const safeKelas = (p.kelas || "Kelas").replace(/[^a-zA-Z0-9-]+/g, "_").replace(/^_|_$/g, "");
+      const safeName = (p.nama_siswa || "Mahasiswa").replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "");
+      const safeNim = p.no_absen ? `_${p.no_absen.replace(/[^a-zA-Z0-9]+/g, "")}` : "";
+      return `Sketsa_${safeKelas}_${safeName}${safeNim}.${uploadedSketchExt || "png"}`;
     }
-    
-    function validIdentity(data){ 
-      return Boolean(data && data.nama_siswa && data.kelas); 
+    function validIdentity(data){ return Boolean(data && data.nama_siswa && data.kelas && data.no_absen && data.tanggal); }
+    function getIdentityError(data){
+      if (!data.nama_siswa || !data.kelas || !data.no_absen || !data.tanggal) return "Nama mahasiswa, kelas, NIM, dan tanggal wajib diisi.";
+      const today = getTodayStr();
+      if (data.tanggal !== today) return `Tanggal wajib diisi sesuai hari ini (${today}).`;
+      return "";
     }
-    
     function updateGreeting(){
       const name = currentRecord?.nama_siswa || $("#namaSiswa").value.trim();
       const kelas = currentRecord?.kelas || $("#kelasSiswa").value.trim();
       $("#agentGreeting").textContent = name ? `Agen Detektif: ${name}${kelas ? " • " + kelas : ""}` : "Agen Detektif";
-      if (uploadedSketchBase64) {
-        $("#uploadFileName").textContent = `✅ File siap dikirim ke Drive sebagai: ${buildFormattedSketchName()}`;
-      }
+      if (uploadedSketchBase64) $("#uploadFileName").textContent = `✅ File siap dikirim ke Drive sebagai: ${buildFormattedSketchName()}`;
     }
-
-    // TOMBOL FULLSCREEN GEOGEBRA
-    function initGeoGebraFullscreen() {
-      const btn = $("#ggbFullscreenBtn");
-      const box = $("#ggbContainer");
-      if (!btn || !box) return;
-      btn.addEventListener("click", () => {
-        if (!document.fullscreenElement) {
-          box.requestFullscreen?.().catch(() => {});
-        } else {
-          document.exitFullscreen?.();
+    function clearAllFormInputs() {
+      currentRecord = null; isLocked = false; lockedDate = ""; uploadedSketchBase64 = "";
+      completedStages.predict = false; completedStages.observe = false; completedStages.explain = false; completedStages.verdict = false; completedStages.scoreReview = false;
+      Object.keys(nlSigns).forEach(k => nlSigns[k] = "");
+      document.querySelectorAll("#predict input, #predict select, #predict textarea, #observe input, #observe select, #observe textarea, #explain input, #explain select, #explain textarea, #verdict input, #verdict select, #verdict textarea").forEach(el => {
+        el.disabled = false;
+        if (el.type !== "file") el.value = "";
+      });
+      document.querySelectorAll(".nl-sign-btn, #savePredict, #saveObserve, #saveExplain, #saveVerdict").forEach(el => el.disabled = false);
+      document.querySelectorAll(".locked-banner").forEach(b => b.remove());
+      $("#navObserve").disabled = true; $("#navObserve").textContent = "Observe 🔒";
+      $("#navExplain").disabled = true; $("#navExplain").textContent = "Explain 🔒";
+      $("#navVerdict").disabled = true; $("#navVerdict").textContent = "Putusan 🔒";
+      $("#navScoreReview").disabled = true; $("#navScoreReview").textContent = "Skor Progres 🔒";
+      $("#navClosing").disabled = true; $("#navClosing").textContent = "Penutup 🔒";
+      const img = $("#sketsaPreview");
+      if (img) { img.src = ""; img.style.display = "none"; }
+      if ($("#uploadLabel")) $("#uploadLabel").textContent = "Klik di sini untuk memilih foto sketsa grafik dari perangkatmu";
+      if ($("#uploadFileName")) $("#uploadFileName").textContent = "";
+      renderNumberLine();
+    }
+    function applyLockUI() {
+      if (!isLocked) return;
+      document.querySelectorAll("#predict input, #predict select, #predict textarea, #observe input, #observe select, #observe textarea, #explain input, #explain select, #explain textarea, #verdict input, #verdict select, #verdict textarea").forEach(el => el.disabled = true);
+      document.querySelectorAll(".nl-sign-btn, #savePredict, #saveObserve, #saveExplain, #saveVerdict").forEach(el => el.disabled = true);
+      $("#startButton").disabled = false; $("#profileButton").disabled = false;
+      $("#navPredict").disabled = false; $("#navPredict").textContent = "Predict";
+      $("#navObserve").disabled = false; $("#navObserve").textContent = "Observe";
+      $("#navExplain").disabled = false; $("#navExplain").textContent = "Explain";
+      $("#navVerdict").disabled = false; $("#navVerdict").textContent = "Putusan";
+      ["predict", "observe", "explain", "verdict"].forEach(pageId => {
+        const sheet = document.querySelector(`#${pageId} .a4-sheet`);
+        if (sheet && !sheet.querySelector(".locked-banner")) {
+          const banner = document.createElement("div");
+          banner.className = "locked-banner";
+          banner.style.cssText = "background:#fef2f2;border:2px solid #dc2626;color:#991b1b;padding:12px 14px;border-radius:10px;margin-bottom:14px;font-size:.86rem;font-weight:800;line-height:1.45;";
+          banner.innerHTML = "🔒 Mode Baca Saja (Terkunci Hari Ini): Kamu sudah menyelesaikan penyelidikan hari ini. Kamu tetap dapat mempelajari ulang soal dan melihat jawabanmu, tetapi tidak dapat mengubahnya hari ini. Jika perlu perbaikan, kamu dapat mencoba kembali besok.";
+          sheet.prepend(banner);
         }
       });
+    }
+    function initGeoGebraFullscreen() {
+      const btn = $("#ggbFullscreenBtn"), box = $("#ggbContainer"), closeFloat = $("#ggbCloseFsFloating");
+      if (!btn || !box) return;
+      function enterPseudoFs() { box.classList.add("ggb-pseudo-fs"); closeFloat?.classList.add("show"); document.body.style.overflow = "hidden"; }
+      function exitPseudoFs() { box.classList.remove("ggb-pseudo-fs"); closeFloat?.classList.remove("show"); document.body.style.overflow = ""; }
+      btn.addEventListener("click", () => {
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth <= 768;
+        if (isMobile || !box.requestFullscreen) enterPseudoFs();
+        else if (!document.fullscreenElement) box.requestFullscreen().catch(() => enterPseudoFs());
+        else document.exitFullscreen?.();
+      });
+      closeFloat?.addEventListener("click", () => { if (document.fullscreenElement) document.exitFullscreen?.(); exitPseudoFs(); });
       document.addEventListener("fullscreenchange", () => {
-        btn.textContent = document.fullscreenElement === box ? "✕ Keluar Layar Penuh" : "⛶ Perbesar Layar Penuh";
+        const active = document.fullscreenElement === box;
+        btn.textContent = active ? "✕ Keluar Layar Penuh" : "⛶ Perbesar Layar Penuh";
+        if (!active) exitPseudoFs();
       });
     }
-
-    // BILAH SIMBOL MATEMATIKA (EQUATION KEYPAD)
     function initMathToolbar() {
       document.addEventListener("focusin", (e) => {
-        if (e.target && (e.target.tagName === "TEXTAREA" || (e.target.tagName === "INPUT" && e.target.type === "text"))) {
-          lastFocusedInput = e.target;
-        }
+        if (e.target && (e.target.tagName === "TEXTAREA" || (e.target.tagName === "INPUT" && e.target.type === "text"))) lastFocusedInput = e.target;
       });
-
       document.querySelectorAll(".sym-btn").forEach(btn => {
         btn.addEventListener("mousedown", (e) => {
-          e.preventDefault();
+          e.preventDefault(); if (isLocked) return;
           const sym = btn.dataset.sym;
           const target = lastFocusedInput || document.querySelector(`#${activePage} input[type="text"], #${activePage} textarea`);
-          if (!target) return;
-
+          if (!target || target.disabled) return;
           target.focus();
-          const start = target.selectionStart ?? target.value.length;
-          const end = target.selectionEnd ?? target.value.length;
-          const val = target.value;
-          target.value = val.slice(0, start) + sym + val.slice(end);
-          const nextPos = start + sym.length;
-          target.setSelectionRange(nextPos, nextPos);
+          const start = target.selectionStart ?? target.value.length, end = target.selectionEnd ?? target.value.length;
+          target.value = target.value.slice(0, start) + sym + target.value.slice(end);
+          target.setSelectionRange(start + sym.length, start + sym.length);
           target.dispatchEvent(new Event("input", { bubbles: true }));
         });
       });
     }
-
-    // INTERAKSI GARIS BILANGAN (+ / -)
     function initNumberLine() {
       document.querySelectorAll(".nl-sign-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          const key = btn.dataset.nl;
-          const current = nlSigns[key];
-          const next = current === "" ? "+" : (current === "+" ? "-" : "");
-          nlSigns[key] = next;
-          renderNumberLine();
-          progress();
+          if (isLocked) return;
+          const key = btn.dataset.nl, cur = nlSigns[key];
+          nlSigns[key] = cur === "" ? "+" : (cur === "+" ? "-" : "");
+          renderNumberLine(); progress();
         });
       });
     }
-
     function renderNumberLine() {
       document.querySelectorAll(".nl-sign-btn").forEach(btn => {
         const val = nlSigns[btn.dataset.nl] || "";
@@ -834,526 +828,257 @@
         if (val === "-") btn.classList.add("neg");
       });
     }
-
-    // UNGGAH GAMBAR SKETSA LANGSUNG DI HALAMAN WEB + AUTO RENAME SESUAI PENGISI
     function initSketchUpload() {
-      const input = $("#sketsaUpload");
-      input.addEventListener("change", (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const extMatch = file.name.split(".").pop()?.toLowerCase();
-        uploadedSketchExt = (extMatch && ["jpg","jpeg","png","webp"].includes(extMatch)) ? extMatch : "png";
-        const formattedName = buildFormattedSketchName();
-
+      $("#sketsaUpload").addEventListener("change", (e) => {
+        if (isLocked) return;
+        const file = e.target.files?.[0]; if (!file) return;
+        const ext = file.name.split(".").pop()?.toLowerCase();
+        uploadedSketchExt = (ext && ["jpg","jpeg","png","webp"].includes(ext)) ? ext : "png";
         const reader = new FileReader();
         reader.onload = (ev) => {
           uploadedSketchBase64 = ev.target.result;
-          const img = $("#sketsaPreview");
-          img.src = uploadedSketchBase64;
-          img.style.display = "block";
+          const img = $("#sketsaPreview"); img.src = uploadedSketchBase64; img.style.display = "block";
           $("#uploadLabel").textContent = "Ganti foto sketsa grafik";
-          $("#uploadFileName").textContent = `✅ File siap dikirim ke Drive sebagai: ${formattedName}`;
+          $("#uploadFileName").textContent = `✅ File siap dikirim ke Drive sebagai: ${buildFormattedSketchName()}`;
           progress();
         };
         reader.readAsDataURL(file);
       });
     }
-
-    // HELPER PENGECEKAN NILAI Y1 & Y2 PADA OBSERVE
     function checkYPair(rawVal, targetList) {
       const s = String(rawVal || "").toLowerCase().replace(/\s+/g, '');
       if (!s) return false;
       const hasY1 = targetList.some(t => s.includes(`y1=${t}`) || s.includes(`y₁=${t}`));
       const hasY2 = targetList.some(t => s.includes(`y2=${t}`) || s.includes(`y₂=${t}`));
       if (hasY1 && hasY2) return true;
-      for (const t of targetList) {
-        const parts = s.split(t);
-        if (parts.length >= 3) return true;
-      }
+      for (const t of targetList) { if (s.split(t).length >= 3) return true; }
       return false;
     }
-
-    // EVALUASI RINCI PER BUTIR UNTUK SKOR & DIAGNOSTIK KESALAHAN (TOTAL = 100 POIN)
     function evaluateItems(data) {
       const clean = str => String(str || "").toLowerCase().replace(/\s+/g, '');
-      const t1 = clean(data.misi1b_tersangka);
-      const t2 = clean(data.misi1b_tersangka2);
-      const validRoots = new Set(["3", "-2"]);
-
-      // Penilaian khusus Misi 1b No. 4 (10 poin penuh jika keduanya benar, 5 poin / 1/2 nilai jika hanya 1 yang benar)
-      const t1Ok = validRoots.has(t1);
-      const t2Ok = validRoots.has(t2);
-      let earnedRoots = 0;
-      let rootsReason = "";
-      if (t1Ok && t2Ok && t1 !== t2) {
-        earnedRoots = 10;
-      } else if (t1Ok || t2Ok) {
-        earnedRoots = 5;
-        rootsReason = "Salah satu nilai calon tersangka sudah tepat sehingga kamu memperoleh setengah nilai (5 dari 10 poin), tetapi nilai x satunya lagi masih keliru atau kembar. Pastikan kedua faktor pada (x - 3)(x + 2) = 0 disamakan dengan nol secara terpisah.";
-      } else {
-        earnedRoots = 0;
-        rootsReason = "Kedua nilai calon tersangka belum tepat. Samakan masing-masing faktor pada persamaan (x - 3)(x + 2) = 0 dengan nol untuk mendapatkan dua nilai x yang berbeda.";
-      }
-
+      const t1 = clean(data.misi1b_tersangka), t2 = clean(data.misi1b_tersangka2), validRoots = new Set(["3", "-2"]);
+      const f1Ok = clean(data.misi1b_faktor) === "3", f2Ok = clean(data.misi1b_faktor2) === "2";
+      let earnedFactor = (f1Ok && f2Ok) ? 5 : ((f1Ok || f2Ok) ? 2.5 : 0);
+      let factorReason = (f1Ok || f2Ok) ? "Salah satu konstanta faktor sudah tepat (2.5/5 poin), tetapi lainnya masih keliru." : "Cari dua bilangan yang hasil kalinya -6 dan selisihnya -1.";
+      const t1Ok = validRoots.has(t1), t2Ok = validRoots.has(t2);
+      let earnedRoots = (t1Ok && t2Ok && t1 !== t2) ? 10 : ((t1Ok || t2Ok) ? 5 : 0);
+      let rootsReason = (t1Ok || t2Ok) ? "Salah satu calon tersangka sudah tepat (5/10 poin), tetapi lainnya masih keliru." : "Samakan masing-masing faktor pada (x - 3)(x + 2) = 0 dengan nol.";
       return [
-        // MISI 1A (25 POIN)
-        {
-          label: "Misi 1a — Garis Bilangan Syarat Akar 1 (x² - 4 ≥ 0)",
-          userAns: `Kiri (-2): [${data.nl_akar1_kiri || "?"}], Tengah: [${data.nl_akar1_tengah || "?"}], Kanan (2): [${data.nl_akar1_kanan || "?"}]`,
-          maxPoints: 5,
-          earnedPoints: (data.nl_akar1_kiri === "+" && data.nl_akar1_tengah === "-" && data.nl_akar1_kanan === "+") ? 5 : 0,
-          whyWrong: "Tanda pada garis bilangan belum tepat. Uji titik di setiap selang ke bentuk (x - 2)(x + 2): untuk x < -2 (misal x = -3) hasilnya positif (+); untuk -2 < x < 2 (misal x = 0) hasilnya negatif (-); dan untuk x > 2 (misal x = 3) hasilnya positif (+)."
-        },
-        {
-          label: "Misi 1a — Garis Bilangan Syarat Akar 2 (x + 2 ≥ 0)",
-          userAns: `Kiri (-2): [${data.nl_akar2_kiri || "?"}], Kanan (-2): [${data.nl_akar2_kanan || "?"}]`,
-          maxPoints: 5,
-          earnedPoints: (data.nl_akar2_kiri === "-" && data.nl_akar2_kanan === "+") ? 5 : 0,
-          whyWrong: "Uji titik ke bentuk (x + 2): di sebelah kiri -2 (misal x = -3), nilai -3 + 2 bernilai negatif (-), sedangkan di sebelah kanan -2 (misal x = 0), nilai 0 + 2 bernilai positif (+)."
-        },
-        {
-          label: "Misi 1a — Batas Pertidaksamaan Syarat Akar 1 (x ≤ ... atau x ≥ ...)",
-          userAns: `x ≤ ${data.misi1a_syarat1 || "-"} atau x ≥ ${data.misi1a_syarat1_b || "-"}`,
-          maxPoints: 5,
-          earnedPoints: (clean(data.misi1a_syarat1) === "-2" && clean(data.misi1a_syarat1_b) === "2") ? 5 : 0,
-          whyWrong: "Karena pertidaksamaan meminta x² - 4 ≥ 0, daerah yang memenuhi adalah selang bertanda positif (+) pada garis bilangan, yaitu di sebelah kiri pembuat nol terkecil dan di sebelah kanan pembuat nol terbesar."
-        },
-        {
-          label: "Misi 1a — Batas Syarat Akar 2 (x ≥ ...)",
-          userAns: `x ≥ ${data.misi1a_syarat2 || "-"}`,
-          maxPoints: 5,
-          earnedPoints: (clean(data.misi1a_syarat2) === "-2") ? 5 : 0,
-          whyWrong: "Dari pertidaksamaan linear x + 2 ≥ 0, pindahkan konstanta +2 ke ruas kanan untuk memperoleh batas bawah nilai x."
-        },
-        {
-          label: "Misi 1a — Irisan Syarat Domain Keseluruhan",
-          userAns: `x = ${data.misi1a_irisan || "-"} atau x ≥ ${data.misi1a_irisan_b || "-"}`,
-          maxPoints: 5,
-          earnedPoints: (clean(data.misi1a_irisan) === "-2" && clean(data.misi1a_irisan_b) === "2") ? 5 : 0,
-          whyWrong: "Irisan domain diambil dari nilai x yang sekaligus memenuhi Syarat Akar 1 dan Syarat Akar 2. Pada titik batas x = -2 keduanya bernilai nol (memenuhi ≥ 0), sedangkan untuk x > -2 daerah yang beririsan dimulai dari x ≥ 2."
-        },
-
-        // MISI 1B — 4 NOMOR (5 + 5 + 5 + 10 = 25 POIN)
-        {
-          label: "Misi 1b (1) — Mengkuadratkan Kedua Ruas",
-          userAns: `x² - 4 = ${data.misi1b_kuadrat || "-"}`,
-          maxPoints: 5,
-          earnedPoints: clean(data.misi1b_kuadrat).includes("x+2") ? 5 : 0,
-          whyWrong: "Saat ruas kanan √(x + 2) dikuadratkan, tanda akar kuadrat saling meniadakan dengan pangkat dua sehingga tersisa bentuk aljabar di dalam akarnya saja."
-        },
-        {
-          label: "Misi 1b (2) — Persamaan Kuadrat Baku",
-          userAns: `x² - x - ${data.misi1b_persamaan || "-"} = 0`,
-          maxPoints: 5,
-          earnedPoints: (clean(data.misi1b_persamaan) === "6") ? 5 : 0,
-          whyWrong: "Pindahkan semua suku dari ruas kanan ke ruas kiri: x² - 4 - x - 2 = 0. Periksa kembali hasil pengurangan konstanta -4 - 2."
-        },
-        {
-          label: "Misi 1b (3) — Pemfaktoran Persamaan Kuadrat",
-          userAns: `(x - ${data.misi1b_faktor || "-"})(x + 2) = 0`,
-          maxPoints: 5,
-          earnedPoints: (clean(data.misi1b_faktor) === "3") ? 5 : 0,
-          whyWrong: "Karena salah satu faktornya adalah (x + 2), cari bilangan yang jika dikalikan dengan +2 menghasilkan konstanta -6."
-        },
-        {
-          label: "Misi 1b (4) — Calon Tersangka (x₁ dan x₂)",
-          userAns: `x₁ = ${data.misi1b_tersangka || "-"} atau x₂ = ${data.misi1b_tersangka2 || "-"}`,
-          maxPoints: 10,
-          earnedPoints: earnedRoots,
-          whyWrong: rootsReason
-        },
-
-        // MISI 3 — DUGAAN AWAL (10 POIN)
-        {
-          label: "Misi 3 — Dugaan Banyak Titik Potong & Kecocokan Aljabar",
-          userAns: `${data.misi3_jml_potong || "-"} | Cocok: ${data.misi3_cocok || "-"}`,
-          maxPoints: 10,
-          earnedPoints: (clean(data.misi3_jml_potong).includes("2") && clean(data.misi3_cocok) === "ya") ? 10 : 0,
-          whyWrong: "Periksa kembali tabel uji titik dan sketsa grafikmu: kedua calon tersangka menghasilkan nilai y yang valid dan sama pada y₁ maupun y₂ sehingga membentuk 2 titik temu/potong pada grafik."
-        },
-
-        // MISI 4 (OBSERVE) — NILAI Y1 & Y2 + PENGAMATAN + TITIK POTONG (40 POIN)
-        {
-          label: "Misi 4 (Observe) — Nilai y₁ dan y₂ Saat x = -2",
-          userAns: `${data.misi4_xneg2_val || "-"}`,
-          maxPoints: 10,
-          earnedPoints: checkYPair(data.misi4_xneg2_val, ["0"]) ? 10 : 0,
-          whyWrong: "Substitusikan x = -2 ke kedua fungsi: y₁ = √((-2)² - 4) = √0 dan y₂ = √(-2 + 2) = √0. Tuliskan kedua nilai y tersebut dengan jelas."
-        },
-        {
-          label: "Misi 4 (Observe) — Nilai y₁ dan y₂ Saat x = 3",
-          userAns: `${data.misi4_x3_val || "-"}`,
-          maxPoints: 10,
-          earnedPoints: checkYPair(data.misi4_x3_val, ["2.24", "2,24", "√5", "akar5"]) ? 10 : 0,
-          whyWrong: "Substitusikan x = 3 ke kedua fungsi: y₁ = √(3² - 4) = √5 ≈ 2.24 dan y₂ = √(3 + 2) = √5 ≈ 2.24. Amati juga nilai koordinat pada slider GeoGebra."
-        },
-        {
-          label: "Misi 4 (Observe) — Pengamatan Titik Pangkal (x = -2) & Perpotongan (x = 3)",
-          userAns: `Menempel di x = -2: ${data.misi4_xneg2_menempel || "-"} | Berpotongan di x = 3: ${data.misi4_x3_potong || "-"}`,
-          maxPoints: 10,
-          earnedPoints: (clean(data.misi4_xneg2_menempel) === "ya" && clean(data.misi4_x3_potong) === "ya") ? 10 : 0,
-          whyWrong: "Geser slider a pada applet GeoGebra ke posisi a = -2 dan a = 3. Pada x = -2 kedua kurva tepat menempel di sumbu X (titik pangkal), sedangkan pada x = 3 kurva merah dan biru saling berpotongan."
-        },
-        {
-          label: "Misi 4 (Observe) — Koordinat Titik Potong Intersect(y₁, y₂)",
-          userAns: `Titik A: ${data.misi4_titikA || "-"} | Titik B: ${data.misi4_titikB || "-"}`,
-          maxPoints: 10,
-          earnedPoints: ((clean(data.misi4_titikA).includes("-2,0") && (clean(data.misi4_titikB).includes("3,2.24") || clean(data.misi4_titikB).includes("3,√5"))) ||
-                         (clean(data.misi4_titikB).includes("-2,0") && (clean(data.misi4_titikA).includes("3,2.24") || clean(data.misi4_titikA).includes("3,√5")))) ? 10 : 0,
-          whyWrong: "Koordinat titik potong dibaca dalam format pasangan berurutan (x, y) dari hasil perpotongan kedua kurva pada panel aljabar GeoGebra."
-        }
+        { label: "Misi 1a — Garis Bilangan Syarat Akar 1 (x² - 4 ≥ 0)", userAns: `Kiri: [${data.nl_akar1_kiri||"?"}], Tengah: [${data.nl_akar1_tengah||"?"}], Kanan: [${data.nl_akar1_kanan||"?"}]`, maxPoints: 5, earnedPoints: (data.nl_akar1_kiri==="+" && data.nl_akar1_tengah==="-" && data.nl_akar1_kanan==="+") ? 5 : 0, whyWrong: "Untuk x < -2 positif (+), -2 < x < 2 negatif (-), dan x > 2 positif (+)." },
+        { label: "Misi 1a — Garis Bilangan Syarat Akar 2 (x + 2 ≥ 0)", userAns: `Kiri: [${data.nl_akar2_kiri||"?"}], Kanan: [${data.nl_akar2_kanan||"?"}]`, maxPoints: 5, earnedPoints: (data.nl_akar2_kiri==="-" && data.nl_akar2_kanan==="+") ? 5 : 0, whyWrong: "Di kiri -2 bernilai negatif (-), di kanan -2 bernilai positif (+)." },
+        { label: "Misi 1a — Batas Syarat Akar 1", userAns: `x ≤ ${data.misi1a_syarat1||"-"} atau x ≥ ${data.misi1a_syarat1_b||"-"}`, maxPoints: 5, earnedPoints: (clean(data.misi1a_syarat1)==="-2" && clean(data.misi1a_syarat1_b)==="2") ? 5 : 0, whyWrong: "Daerah positif adalah x ≤ -2 atau x ≥ 2." },
+        { label: "Misi 1a — Batas Syarat Akar 2", userAns: `x ≥ ${data.misi1a_syarat2||"-"}`, maxPoints: 5, earnedPoints: clean(data.misi1a_syarat2)==="-2" ? 5 : 0, whyWrong: "Dari x + 2 ≥ 0 diperoleh x ≥ -2." },
+        { label: "Misi 1a — Irisan Syarat Domain", userAns: `x = ${data.misi1a_irisan||"-"} atau x ≥ ${data.misi1a_irisan_b||"-"}`, maxPoints: 5, earnedPoints: (clean(data.misi1a_irisan)==="-2" && clean(data.misi1a_irisan_b)==="2") ? 5 : 0, whyWrong: "Irisannya adalah x = -2 atau x ≥ 2." },
+        { label: "Misi 1b (1) — Kuadratkan Kedua Ruas", userAns: `x² - 4 = ${data.misi1b_kuadrat||"-"}`, maxPoints: 5, earnedPoints: clean(data.misi1b_kuadrat).includes("x+2") ? 5 : 0, whyWrong: "Ruas kanan menjadi x + 2." },
+        { label: "Misi 1b (2) — Persamaan Kuadrat Baku", userAns: `x² - x - ${data.misi1b_persamaan||"-"} = 0`, maxPoints: 5, earnedPoints: clean(data.misi1b_persamaan)==="6" ? 5 : 0, whyWrong: "x² - 4 - x - 2 = 0 menjadi x² - x - 6 = 0." },
+        { label: "Misi 1b (3) — Pemfaktoran", userAns: `(x - ${data.misi1b_faktor||"-"})(x + ${data.misi1b_faktor2||"-"}) = 0`, maxPoints: 5, earnedPoints: earnedFactor, whyWrong: factorReason },
+        { label: "Misi 1b (4) — Calon Tersangka", userAns: `x₁ = ${data.misi1b_tersangka||"-"} atau x₂ = ${data.misi1b_tersangka2||"-"}`, maxPoints: 10, earnedPoints: earnedRoots, whyWrong: rootsReason },
+        { label: "Misi 3 — Dugaan Titik Potong & Kecocokan", userAns: `${data.misi3_jml_potong||"-"} | Cocok: ${data.misi3_cocok||"-"}`, maxPoints: 10, earnedPoints: (clean(data.misi3_jml_potong).includes("2") && clean(data.misi3_cocok)==="ya") ? 10 : 0, whyWrong: "Terdapat 2 titik temu/potong dan cocok dengan hasil aljabar." },
+        { label: "Misi 4 — Nilai y₁ dan y₂ Saat x = -2", userAns: `${data.misi4_xneg2_val||"-"}`, maxPoints: 10, earnedPoints: checkYPair(data.misi4_xneg2_val, ["0"]) ? 10 : 0, whyWrong: "Saat x = -2, nilai y₁ = 0 dan y₂ = 0." },
+        { label: "Misi 4 — Nilai y₁ dan y₂ Saat x = 3", userAns: `${data.misi4_x3_val||"-"}`, maxPoints: 10, earnedPoints: checkYPair(data.misi4_x3_val, ["2.24","2,24","√5","akar5"]) ? 10 : 0, whyWrong: "Saat x = 3, nilai y₁ = √5 ≈ 2.24 dan y₂ = √5 ≈ 2.24." },
+        { label: "Misi 4 — Pengamatan Titik Pangkal & Perpotongan", userAns: `Menempel: ${data.misi4_xneg2_menempel||"-"} | Potong: ${data.misi4_x3_potong||"-"}`, maxPoints: 10, earnedPoints: (clean(data.misi4_xneg2_menempel)==="ya" && clean(data.misi4_x3_potong)==="ya") ? 10 : 0, whyWrong: "Kedua kurva menempel di x = -2 dan berpotongan di x = 3." },
+        { label: "Misi 4 — Koordinat Intersect(y₁, y₂)", userAns: `A: ${data.misi4_titikA||"-"} | B: ${data.misi4_titikB||"-"}`, maxPoints: 10, earnedPoints: ((clean(data.misi4_titikA).includes("-2,0") && (clean(data.misi4_titikB).includes("3,2.24") || clean(data.misi4_titikB).includes("3,√5"))) || (clean(data.misi4_titikB).includes("-2,0") && (clean(data.misi4_titikA).includes("3,2.24") || clean(data.misi4_titikA).includes("3,√5")))) ? 10 : 0, whyWrong: "Titik potongnya adalah (-2, 0) dan (3, 2.24)." }
       ];
     }
-
-    function calculateObjectiveScore(data){
-      return evaluateItems(data).reduce((sum, item) => sum + item.earnedPoints, 0);
-    }
-
+    function calculateObjectiveScore(data){ return evaluateItems(data).reduce((sum, item) => sum + item.earnedPoints, 0); }
     function renderDiagnostics() {
-      const data = currentData();
-      const items = evaluateItems(data);
+      const data = currentData(), items = evaluateItems(data);
       const totalScore = items.reduce((s, i) => s + i.earnedPoints, 0);
       const fullCorrectCount = items.filter(i => i.earnedPoints === i.maxPoints).length;
-
       $("#reviewScoreNum").textContent = `${totalScore} / 100`;
       $("#reviewScoreSummary").textContent = `Kamu menjawab tepat penuh ${fullCorrectCount} dari ${items.length} indikator pemeriksaan otomatis.`;
-
-      const container = $("#diagnosticList");
-      container.innerHTML = items.map(item => {
-        const isFull = item.earnedPoints === item.maxPoints;
-        const isPartial = item.earnedPoints > 0 && item.earnedPoints < item.maxPoints;
-        const stateClass = isFull ? "ok" : (isPartial ? "partial" : "bad");
-        const badgeText = isFull
-          ? `✓ Benar (+${item.earnedPoints} poin)`
-          : (isPartial
-            ? `◐ Sebagian Benar (+${item.earnedPoints}/${item.maxPoints} poin)`
-            : `✗ Perlu Perbaikan (0/${item.maxPoints} poin)`);
-
-        return `
-          <div class="diag-item ${stateClass}">
-            <div class="flex justify-between items-center gap-2 flex-wrap">
-              <strong class="text-sm text-[#1B2A41]">${item.label}</strong>
-              <span class="diag-badge ${stateClass}">${badgeText}</span>
-            </div>
-            <div class="text-xs text-slate-700 mt-1"><strong>Jawabanmu:</strong> <span class="font-mono">${item.userAns}</span></div>
-            ${!isFull ? `<div class="text-xs ${isPartial ? "text-[#92400e]" : "text-[#991b1b]"} mt-1.5 leading-relaxed"><strong>Analisis &amp; Perbaikan:</strong> ${item.whyWrong}</div>` : ""}
-          </div>
-        `;
+      $("#diagnosticList").innerHTML = items.map(item => {
+        const isFull = item.earnedPoints === item.maxPoints, isPartial = item.earnedPoints > 0 && !isFull;
+        const sc = isFull ? "ok" : (isPartial ? "partial" : "bad");
+        const bt = isFull ? `✓ Benar (+${item.earnedPoints} poin)` : (isPartial ? `◐ Sebagian Benar (+${item.earnedPoints}/${item.maxPoints} poin)` : `✗ Perlu Perbaikan (0/${item.maxPoints} poin)`);
+        return `<div class="diag-item ${sc}"><div class="flex justify-between items-center gap-2 flex-wrap"><strong class="text-sm text-[#1B2A41]">${item.label}</strong><span class="diag-badge ${sc}">${bt}</span></div><div class="text-xs text-slate-700 mt-1"><strong>Jawabanmu:</strong> <span class="font-mono">${item.userAns}</span></div>${!isFull ? `<div class="text-xs ${isPartial ? "text-[#92400e]" : "text-[#991b1b]"} mt-1.5 leading-relaxed"><strong>Analisis &amp; Perbaikan:</strong> ${item.whyWrong}</div>` : ""}</div>`;
       }).join("");
-
-      if (window.MathJax && MathJax.typesetPromise) {
-        MathJax.typesetPromise([container]);
-      }
+      if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([$("#diagnosticList")]);
     }
-    
     function currentData(){
       const data = {...(currentRecord || {}), ...profileValues(), ...nlSigns};
       document.querySelectorAll("input, select, textarea").forEach(el => {
         const key = el.dataset.field || el.id;
-        if(key && !key.startsWith("profile") && el.type !== "file") {
-          if(el.type === "radio"){ if(el.checked) data[key] = el.value; }
-          else data[key] = el.value;
-        }
+        if (key && !key.startsWith("profile") && el.type !== "file") data[key] = el.value;
       });
-      data.sketsa_filename = uploadedSketchBase64 ? buildFormattedSketchName() : "";
+      data.sketsa_filename = uploadedSketchBase64 ? buildFormattedSketchName() : (currentRecord?.sketsa_filename || "");
       data.sketsa_image = uploadedSketchBase64;
       data.skor_objektif = calculateObjectiveScore(data);
-      data.last_page = activePage;
-      data.updated_at = new Date().toISOString();
+      data.is_locked = isLocked; data.locked_date = lockedDate;
+      data.last_page = activePage; data.updated_at = new Date().toISOString();
       return data;
     }
-
     function saveLocalDraft() {
+      const p = profileValues(); if (!validIdentity(p)) return;
       try {
-        const dataToSave = currentData();
-        const lightData = {...dataToSave, sketsa_image: ""};
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          data: lightData,
-          completedStages,
-          nlSigns
-        }));
+        const key = getStudentKey(p.nama_siswa, p.kelas, p.no_absen);
+        const lightData = {...currentData(), sketsa_image: ""};
+        localStorage.setItem(key, JSON.stringify({ data: lightData, completedStages, nlSigns, isLocked, lockedDate }));
+        localStorage.setItem(STORAGE_PREFIX + "last_user", key);
       } catch(e) {}
     }
-
-    function restoreLocalDraft() {
+    function loadStudentDraft(nama, kelas, nim) {
+      clearAllFormInputs();
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
+        const raw = localStorage.getItem(getStudentKey(nama, kelas, nim));
+        if (!raw) return false;
         const parsed = JSON.parse(raw);
+        if (parsed.isLocked && parsed.lockedDate && parsed.lockedDate !== getTodayStr()) return false;
         if (parsed.completedStages) Object.assign(completedStages, parsed.completedStages);
-        if (parsed.nlSigns) {
-          Object.assign(nlSigns, parsed.nlSigns);
-          renderNumberLine();
-        }
+        if (parsed.nlSigns) { Object.assign(nlSigns, parsed.nlSigns); renderNumberLine(); }
+        if (parsed.isLocked && parsed.lockedDate === getTodayStr()) { isLocked = true; lockedDate = parsed.lockedDate; }
         if (parsed.data) {
           currentRecord = parsed.data;
+          document.querySelectorAll("[data-field]").forEach(el => { if (parsed.data[el.dataset.field] !== undefined) el.value = parsed.data[el.dataset.field]; });
+          if (parsed.data.sketsa_filename) $("#uploadFileName").textContent = `✅ Foto sketsa sudah tersimpan: ${parsed.data.sketsa_filename}`;
+        }
+        if (isLocked) applyLockUI();
+        return true;
+      } catch(e) { return false; }
+    }
+    function restoreLocalDraft() {
+      try {
+        const lastKey = localStorage.getItem(STORAGE_PREFIX + "last_user"); if (!lastKey) return;
+        const raw = localStorage.getItem(lastKey); if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.data) {
           $("#namaSiswa").value = parsed.data.nama_siswa || "";
           $("#kelasSiswa").value = parsed.data.kelas || "";
           $("#absenSiswa").value = parsed.data.no_absen || "";
-          $("#tanggalSiswa").value = parsed.data.tanggal || "";
-          
-          document.querySelectorAll("[data-field]").forEach(el => {
-            const key = el.dataset.field;
-            if (parsed.data[key] !== undefined) el.value = parsed.data[key];
-          });
+          $("#tanggalSiswa").value = getTodayStr();
+          loadStudentDraft(parsed.data.nama_siswa, parsed.data.kelas, parsed.data.no_absen);
           updateGreeting();
         }
       } catch(e) {}
     }
-
-    // VALIDATOR KELENGKAPAN FIELD UNTUK UNLOCK TAHAP
     function isStageComplete(stageId) {
       const data = currentData();
-      if(stageId === "predict") {
-        const signsDone = Object.values(nlSigns).every(v => v !== "");
-        if (!signsDone) return false;
-        const fields = [
-          "misi1a_syarat1","misi1a_syarat1_b","misi1a_syarat2","misi1a_irisan","misi1a_irisan_b",
-          "misi1b_kuadrat","misi1b_persamaan","misi1b_faktor","misi1b_tersangka","misi1b_tersangka2",
-          "tbl_y1_m4","tbl_y1_m3","tbl_y1_m2","tbl_y1_m1","tbl_y1_0","tbl_y1_2","tbl_y1_3","tbl_y1_4","tbl_y1_5",
-          "tbl_y2_m4","tbl_y2_m3","tbl_y2_m2","tbl_y2_m1","tbl_y2_0","tbl_y2_2","tbl_y2_3","tbl_y2_4","tbl_y2_5",
-          "misi3_jml_potong","misi3_koordinat","misi3_cocok"
-        ];
-        return fields.every(f => String(data[f] || "").trim() !== "") && Boolean(uploadedSketchBase64);
+      if (stageId === "predict") {
+        if (!Object.values(nlSigns).every(v => v !== "")) return false;
+        const fields = ["misi1a_syarat1","misi1a_syarat1_b","misi1a_syarat2","misi1a_irisan","misi1a_irisan_b","misi1b_kuadrat","misi1b_persamaan","misi1b_faktor","misi1b_faktor2","misi1b_tersangka","misi1b_tersangka2","tbl_y1_m4","tbl_y1_m3","tbl_y1_m2","tbl_y1_m1","tbl_y1_0","tbl_y1_2","tbl_y1_3","tbl_y1_4","tbl_y1_5","tbl_y2_m4","tbl_y2_m3","tbl_y2_m2","tbl_y2_m1","tbl_y2_0","tbl_y2_2","tbl_y2_3","tbl_y2_4","tbl_y2_5","misi3_jml_potong","misi3_koordinat","misi3_cocok"];
+        return fields.every(f => String(data[f] || "").trim() !== "") && Boolean(uploadedSketchBase64 || data.sketsa_filename);
       }
-      if(stageId === "observe") {
-        const fields = ["misi4_xneg2_val","misi4_xneg2_menempel","misi4_x3_val","misi4_x3_potong","misi4_titikA","misi4_titikB"];
-        return fields.every(f => String(data[f] || "").trim() !== "");
-      }
-      if(stageId === "explain") {
-        const fields = ["misi5_diskusi1"];
-        return fields.every(f => String(data[f] || "").trim() !== "");
-      }
-      if(stageId === "verdict") {
-        const fields = ["misi6_alasan_sah","misi6_arti_visual","misi6_hp","misi6_refleksi","misi6_keyakinan"];
-        return fields.every(f => String(data[f] || "").trim() !== "");
-      }
+      if (stageId === "observe") return ["misi4_xneg2_val","misi4_xneg2_menempel","misi4_x3_val","misi4_x3_potong","misi4_titikA","misi4_titikB"].every(f => String(data[f] || "").trim() !== "");
+      if (stageId === "explain") return String(data.misi5_diskusi1 || "").trim() !== "";
+      if (stageId === "verdict") return ["misi6_alasan_sah","misi6_arti_visual","misi6_hp","misi6_refleksi","misi6_keyakinan"].every(f => String(data[f] || "").trim() !== "");
       return true;
     }
-    
     function progress(){
       const data = currentData();
-      const core = [
-        "misi1a_syarat1","misi1a_syarat2","misi1a_irisan","misi1b_kuadrat","misi1b_persamaan","misi1b_tersangka",
-        "tbl_y1_m4","tbl_y1_m2","tbl_y1_3","tbl_y1_5","misi3_jml_potong","misi4_xneg2_val","misi4_x3_val","misi5_diskusi1","misi6_alasan_sah","misi6_hp"
-      ];
-      let count = core.filter(key => String(data[key] || "").trim()).length;
-      if (uploadedSketchBase64) count += 1;
-      const total = core.length + 1;
-      const percent = Math.round((count / total) * 100);
-      
-      $("#progressBar").style.width = percent + "%";
-      $("#progressText").textContent = percent + "%";
-
-      // Update Nav Lock States
-      $("#navObserve").disabled = !completedStages.predict;
-      $("#navObserve").textContent = completedStages.predict ? "Observe" : "Observe 🔒";
-
-      $("#navExplain").disabled = !completedStages.observe;
-      $("#navExplain").textContent = completedStages.observe ? "Explain" : "Explain 🔒";
-
-      $("#navVerdict").disabled = !completedStages.explain;
-      $("#navVerdict").textContent = completedStages.explain ? "Putusan" : "Putusan 🔒";
-
-      $("#navScoreReview").disabled = !completedStages.verdict;
-      $("#navScoreReview").textContent = completedStages.verdict ? "Skor Progres" : "Skor Progres 🔒";
-
-      $("#navClosing").disabled = !completedStages.scoreReview;
-      $("#navClosing").textContent = completedStages.scoreReview ? "Penutup" : "Penutup 🔒";
-
+      const core = ["misi1a_syarat1","misi1a_syarat2","misi1a_irisan","misi1b_kuadrat","misi1b_persamaan","misi1b_faktor2","misi1b_tersangka","tbl_y1_m4","tbl_y1_m2","tbl_y1_3","tbl_y1_5","misi3_jml_potong","misi4_xneg2_val","misi4_x3_val","misi5_diskusi1","misi6_alasan_sah","misi6_hp"];
+      let count = core.filter(k => String(data[k] || "").trim()).length + ((uploadedSketchBase64 || data.sketsa_filename) ? 1 : 0);
+      const percent = isLocked ? 100 : Math.round((count / (core.length + 1)) * 100);
+      $("#progressBar").style.width = percent + "%"; $("#progressText").textContent = percent + "%";
+      if (isLocked) {
+        $("#navScoreReview").disabled = false; $("#navScoreReview").textContent = "Skor Progres";
+        $("#navClosing").disabled = !completedStages.scoreReview; $("#navClosing").textContent = completedStages.scoreReview ? "Penutup" : "Penutup 🔒";
+        applyLockUI();
+      } else {
+        $("#navObserve").disabled = !completedStages.predict; $("#navObserve").textContent = completedStages.predict ? "Observe" : "Observe 🔒";
+        $("#navExplain").disabled = !completedStages.observe; $("#navExplain").textContent = completedStages.observe ? "Explain" : "Explain 🔒";
+        $("#navVerdict").disabled = !completedStages.explain; $("#navVerdict").textContent = completedStages.explain ? "Putusan" : "Putusan 🔒";
+        $("#navScoreReview").disabled = !completedStages.verdict; $("#navScoreReview").textContent = completedStages.verdict ? "Skor Progres" : "Skor Progres 🔒";
+        $("#navClosing").disabled = !completedStages.scoreReview; $("#navClosing").textContent = completedStages.scoreReview ? "Penutup" : "Penutup 🔒";
+      }
       saveLocalDraft();
     }
-    
     function showPage(id){
-      if(id !== "cover" && !validIdentity(profileValues())) { 
-        id = "cover";
+      if (id !== "cover" && getIdentityError(profileValues())) id = "cover";
+      if (!isLocked) {
+        if (id === "observe" && !completedStages.predict) return;
+        if (id === "explain" && !completedStages.observe) return;
+        if (id === "verdict" && !completedStages.explain) return;
+        if (id === "scoreReview" && !completedStages.verdict) return;
+        if (id === "closing" && !completedStages.scoreReview) return;
       }
-
-      if(id === "observe" && !completedStages.predict) return;
-      if(id === "explain" && !completedStages.observe) return;
-      if(id === "verdict" && !completedStages.explain) return;
-      if(id === "scoreReview" && !completedStages.verdict) return;
-      if(id === "closing" && !completedStages.scoreReview) return;
-
       activePage = id;
-      document.querySelectorAll(".page").forEach(page => page.classList.toggle("active", page.id === id));
-      document.querySelectorAll("[data-go]").forEach(button => button.classList.toggle("active", button.dataset.go === id));
+      document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === id));
+      document.querySelectorAll("[data-go]").forEach(b => b.classList.toggle("active", b.dataset.go === id));
       $("#appHeader").classList.toggle("hidden", id === "cover");
-
-      const showMathBar = ["predict", "observe", "explain", "verdict"].includes(id);
-      $("#mathToolbar").classList.toggle("hidden", !showMathBar);
-
+      $("#mathToolbar").classList.toggle("hidden", !(!isLocked && ["predict","observe","explain","verdict"].includes(id)));
       window.scrollTo({top:0,behavior:"smooth"});
-      
       if (id === "scoreReview") renderDiagnostics();
       progress();
-
-      if (window.MathJax && MathJax.typesetPromise) {
-        MathJax.typesetPromise();
-      }
+      if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise();
     }
-    
-    function setStatus(id, message, bad=false){ 
-      const el=$(id); 
-      if(el) {
-        el.textContent=message; 
-        el.classList.toggle("error",bad); 
-      }
-    }
-    
+    function setStatus(id, msg, bad=false){ const el=$(id); if(el){ el.textContent=msg; el.classList.toggle("error",bad); } }
     async function sendToGoogleSheets(data){
-      if(GOOGLE_SCRIPT_URL){
-        try {
-          await fetch(GOOGLE_SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(data)
-          });
-        } catch(e) {
-          console.log("Sync error:", e);
-        }
+      if (GOOGLE_SCRIPT_URL) {
+        try { await fetch(GOOGLE_SCRIPT_URL, { method:"POST", mode:"no-cors", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data) }); } catch(e) {}
       }
     }
-    
     async function saveIdentity(control){
-      const data = profileValues();
-      if(!validIdentity(data)){
-        $("#identityNote").textContent = "Nama siswa dan kelas wajib diisi.";
-        return;
-      }
-      
-      control.disabled = true;
-      const original = control.textContent;
-      control.textContent = "Membuka Berkas...";
-      
+      const data = profileValues(), err = getIdentityError(data);
+      if (err) { $("#identityNote").textContent = err; return; }
+      control.disabled = true; const original = control.textContent; control.textContent = "Membuka Berkas...";
+      loadStudentDraft(data.nama_siswa, data.kelas, data.no_absen);
       currentRecord = {...(currentRecord || {}), ...data};
-      updateGreeting();
-      sendToGoogleSheets(currentData());
+      updateGreeting(); sendToGoogleSheets(currentData());
       setTimeout(() => {
-        $("#identityNote").textContent = "";
-        $("#appHeader").classList.remove("hidden");
-        showPage("intro");
-        control.disabled = false;
-        control.textContent = original;
+        $("#identityNote").textContent = ""; $("#appHeader").classList.remove("hidden");
+        showPage(isLocked ? (completedStages.scoreReview ? "closing" : "scoreReview") : "intro");
+        control.disabled = false; control.textContent = original;
       }, 300);
     }
-    
     async function save(control, statusId, nextPage, stageName, complete=false){
-      if(!isStageComplete(stageName)) {
-        const msg = stageName === "predict"
-          ? "⚠️ Lengkapi tanda (+/-) garis bilangan, semua isian Misi 1 & 3, tabel uji titik bantu (-4 s.d. 5), serta unggah foto sketsa grafik di Misi 2!"
-          : "⚠️ Isi semua bidang pada tahap ini terlebih dahulu untuk membuka tahap berikutnya!";
-        setStatus(statusId, msg, true);
+      if (isLocked) return;
+      if (!isStageComplete(stageName)) {
+        setStatus(statusId, stageName === "predict" ? "⚠️ Lengkapi tanda (+/-) garis bilangan, semua isian Misi 1 & 3, tabel uji titik bantu, serta unggah foto sketsa grafik!" : "⚠️ Isi semua bidang pada tahap ini terlebih dahulu!", true);
         return;
       }
-
+      if (complete && !confirm("Yakin ingin mengunci jawaban dan melihat Skor Progres?\n\nSetelah ini, seluruh jawaban akan dikunci dalam Mode Baca Saja selama 1 hari.")) return;
       const payload = currentData();
-      if(!validIdentity(payload)){ 
-        showPage("cover"); 
-        setStatus(statusId,"Lengkapi identitas pada sampul terlebih dahulu.",true); 
-        return; 
-      }
-
-      control.disabled = true;
-      const original = control.textContent;
-      control.textContent = "Menyimpan…";
-      
+      if (getIdentityError(payload)) { showPage("cover"); return; }
+      control.disabled = true; const original = control.textContent; control.textContent = "Menyimpan…";
       completedStages[stageName] = true;
-      currentRecord = payload;
-      sendToGoogleSheets({...payload, completed: complete});
-      
+      if (complete) { isLocked = true; lockedDate = getTodayStr(); payload.is_locked = true; payload.locked_date = lockedDate; }
+      currentRecord = payload; sendToGoogleSheets({...payload, completed: complete});
       setTimeout(() => {
-        setStatus(statusId,"Draf tersimpan & Tahap Terbuka!");
-        control.disabled = false;
-        control.textContent = original;
-        if(nextPage) showPage(nextPage);
+        setStatus(statusId, complete ? "Jawaban dikunci untuk hari ini!" : "Draf tersimpan & Tahap Terbuka!");
+        control.disabled = isLocked; control.textContent = original;
+        if (nextPage) showPage(nextPage);
       }, 300);
     }
-    
     function openProfile(){
       const data = currentRecord || profileValues();
-      $("#profileNama").value = data.nama_siswa || "";
-      $("#profileKelas").value = data.kelas || "";
-      $("#profileAbsen").value = data.no_absen || "";
-      $("#profileTanggal").value = data.tanggal || "";
-      $("#profileNote").textContent = "";
+      $("#profileNama").value = data.nama_siswa || ""; $("#profileKelas").value = data.kelas || "";
+      $("#profileAbsen").value = data.no_absen || ""; $("#profileTanggal").value = getTodayStr();
+      $("#profileNote").textContent = ""; lockDateInputsToToday();
       $("#profileModal").classList.add("show");
     }
-    
     function updateProfile(){
-      const changes={
-        nama_siswa:$("#profileNama").value.trim(),
-        kelas:$("#profileKelas").value.trim(),
-        no_absen:$("#profileAbsen").value.trim(),
-        tanggal:$("#profileTanggal").value
-      };
-      if(!validIdentity(changes)){ $("#profileNote").textContent="Nama siswa dan kelas wajib diisi."; return; }
-      
-      $("#namaSiswa").value=changes.nama_siswa;
-      $("#kelasSiswa").value=changes.kelas;
-      $("#absenSiswa").value=changes.no_absen;
-      $("#tanggalSiswa").value=changes.tanggal;
-      currentRecord = {...(currentRecord || {}), ...changes};
-      
-      updateGreeting();
-      sendToGoogleSheets(currentData());
-      saveLocalDraft();
+      const prev = currentRecord || profileValues();
+      const prevKey = getStudentKey(prev.nama_siswa, prev.kelas, prev.no_absen);
+      const changes = { nama_siswa:$("#profileNama").value.trim(), kelas:$("#profileKelas").value.trim(), no_absen:$("#profileAbsen").value.trim(), tanggal:$("#profileTanggal").value };
+      const err = getIdentityError(changes); if (err) { $("#profileNote").textContent = err; return; }
+      const newKey = getStudentKey(changes.nama_siswa, changes.kelas, changes.no_absen);
+      $("#namaSiswa").value = changes.nama_siswa; $("#kelasSiswa").value = changes.kelas;
+      $("#absenSiswa").value = changes.no_absen; $("#tanggalSiswa").value = changes.tanggal;
+      if (newKey !== prevKey) clearAllFormInputs();
+      const found = loadStudentDraft(changes.nama_siswa, changes.kelas, changes.no_absen);
+      if (!found) { isLocked = false; lockedDate = ""; currentRecord = {...changes}; }
+      else { currentRecord = {...(currentRecord || {}), ...changes}; }
+      updateGreeting(); sendToGoogleSheets(currentData()); saveLocalDraft();
       $("#profileModal").classList.remove("show");
+      showPage(isLocked ? (completedStages.scoreReview ? "closing" : "scoreReview") : "intro");
     }
-
-    function resetCase() {
-      if (!confirm("Yakin ingin mengulangi kasus dari awal? Semua jawaban sementara di perangkat ini akan dihapus.")) return;
-      localStorage.removeItem(STORAGE_KEY);
-      currentRecord = null;
-      uploadedSketchBase64 = "";
-      uploadedSketchExt = "png";
-      $("#sketsaPreview").style.display = "none";
-      $("#uploadLabel").textContent = "Klik di sini untuk memilih foto sketsa grafik dari perangkatmu";
-      $("#uploadFileName").textContent = "";
-      Object.keys(nlSigns).forEach(k => nlSigns[k] = "");
-      renderNumberLine();
-      completedStages.predict = false;
-      completedStages.observe = false;
-      completedStages.explain = false;
-      completedStages.verdict = false;
-      completedStages.scoreReview = false;
-      document.querySelectorAll("input, select, textarea").forEach(el => {
-        if (el.type === "radio" || el.type === "checkbox") el.checked = false;
-        else el.value = "";
-      });
-      ["#predictStatus", "#observeStatus", "#explainStatus", "#verdictStatus", "#identityNote"].forEach(id => setStatus(id, ""));
-      updateGreeting();
-      showPage("cover");
-    }
-    
-    document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",()=>showPage(button.dataset.go)));
-    ["namaSiswa","kelasSiswa","absenSiswa","tanggalSiswa"].forEach(id=>$("#"+id).addEventListener("input",()=>{updateGreeting();}));
-    document.querySelectorAll("input, select, textarea").forEach(element=>element.addEventListener("input",progress));
-    
-    $("#startButton").addEventListener("click",event=>saveIdentity(event.currentTarget));
-    $("#savePredict").addEventListener("click",event=>save(event.currentTarget,"#predictStatus","observe","predict"));
-    $("#saveObserve").addEventListener("click",event=>save(event.currentTarget,"#observeStatus","explain","observe"));
-    $("#saveExplain").addEventListener("click",event=>save(event.currentTarget,"#explainStatus","verdict","explain"));
-    $("#saveVerdict").addEventListener("click",event=>save(event.currentTarget,"#verdictStatus","scoreReview","verdict",true));
-    $("#toClosingBtn").addEventListener("click", () => {
-      completedStages.scoreReview = true;
-      showPage("closing");
-    });
-    $("#resetButton").addEventListener("click", resetCase);
-    
-    $("#profileButton").addEventListener("click",openProfile);
-    $("#cancelProfile").addEventListener("click",()=>$("#profileModal").classList.remove("show"));
-    $("#saveProfile").addEventListener("click",updateProfile);
-    
-    document.addEventListener("DOMContentLoaded",()=>{
-      if(window.lucide) lucide.createIcons();
-      initGeoGebraFullscreen();
-      initMathToolbar();
-      initNumberLine();
-      initSketchUpload();
-      restoreLocalDraft();
-      progress();
+    document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => showPage(b.dataset.go)));
+    ["namaSiswa","kelasSiswa","absenSiswa","tanggalSiswa"].forEach(id => $("#"+id).addEventListener("input", updateGreeting));
+    document.querySelectorAll("#predict input, #predict select, #predict textarea, #observe input, #observe select, #observe textarea, #explain input, #explain select, #explain textarea, #verdict input, #verdict select, #verdict textarea").forEach(el => el.addEventListener("input", progress));
+    $("#startButton").addEventListener("click", e => saveIdentity(e.currentTarget));
+    $("#savePredict").addEventListener("click", e => save(e.currentTarget,"#predictStatus","observe","predict"));
+    $("#saveObserve").addEventListener("click", e => save(e.currentTarget,"#observeStatus","explain","observe"));
+    $("#saveExplain").addEventListener("click", e => save(e.currentTarget,"#explainStatus","verdict","explain"));
+    $("#saveVerdict").addEventListener("click", e => save(e.currentTarget,"#verdictStatus","scoreReview","verdict",true));
+    $("#toClosingBtn").addEventListener("click", () => { completedStages.scoreReview = true; showPage("closing"); });
+    $("#profileButton").addEventListener("click", openProfile);
+    $("#cancelProfile").addEventListener("click", () => $("#profileModal").classList.remove("show"));
+    $("#saveProfile").addEventListener("click", updateProfile);
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) lucide.createIcons();
+      lockDateInputsToToday(); initGeoGebraFullscreen(); initMathToolbar(); initNumberLine(); initSketchUpload(); restoreLocalDraft();
+      if (isLocked) { $("#appHeader").classList.remove("hidden"); applyLockUI(); showPage(completedStages.scoreReview ? "closing" : "scoreReview"); }
+      else progress();
     });
   </script>
 </body>
