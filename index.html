@@ -575,7 +575,7 @@
       <p class="text-sm text-slate-700">Seluruh jawabanmu telah <strong>dikunci dalam Mode Baca Saja untuk hari ini</strong> dan dikirim ke dosen. Kamu tetap dapat membuka kembali halaman <strong>Predict, Observe, Explain, dan Putusan</strong> untuk belajar ulang tanpa mengubah jawaban. Jika perlu perbaikan, kamu dapat mencoba kembali keesokan harinya.</p>
       <div class="score-box">
         <div class="score-title">SKOR PENYELIDIKAN OBJEKTIF (PREDICT &amp; OBSERVE)</div>
-        <div id="reviewScoreNum" class="score-num">0 / 100</div>
+        <div id="reviewScoreNum" class="score-num">0 / 118</div>
         <p id="reviewScoreSummary" class="text-xs text-slate-300 m-0"></p>
       </div>
       <article class="mission mt-4">
@@ -677,7 +677,7 @@
   </div>
 
   <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbweiDjUcTAg7flbZB0I1fpUJYHERx8TFAHosQaTtUnD7VpZgA7FMZ5Kx9yZOr1WHchYTg/exec";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw9vcr-C_qw0KofQWlE7kcRoHxYqjcvPlvmwcudrtYT6rlIPq7JO1TjbuTO3K7ROhsNHw/exec";
     const STORAGE_PREFIX = "detektif_akar_v12_";
     
     let currentRecord = null, activePage = "cover";
@@ -863,6 +863,39 @@
       const t1Ok = validRoots.has(t1), t2Ok = validRoots.has(t2);
       let earnedRoots = (t1Ok && t2Ok && t1 !== t2) ? 10 : ((t1Ok || t2Ok) ? 5 : 0);
       let rootsReason = (t1Ok || t2Ok) ? "Salah satu calon tersangka sudah tepat (5/10 poin), tetapi lainnya masih keliru." : "Samakan masing-masing faktor pada (x - 3)(x + 2) = 0 dengan nol.";
+
+      const checkTblCell = (raw, validList) => {
+        const s = clean(raw);
+        if (!s) return false;
+        return validList.some(v => s === v || (v === "error" && (s.includes("error") || s.includes("tidak") || s.includes("tak") || s.includes("imajiner") || s === "td")));
+      };
+      const y1Key = [
+        { k: "tbl_y1_m4", x: -4, ans: ["3.46","3,46","3.5","3,5","√12","akar12","2√3","2akar3"] },
+        { k: "tbl_y1_m3", x: -3, ans: ["2.24","2,24","2.2","2,2","√5","akar5"] },
+        { k: "tbl_y1_m2", x: -2, ans: ["0"] },
+        { k: "tbl_y1_m1", x: -1, ans: ["error"] },
+        { k: "tbl_y1_0",  x: 0,  ans: ["error"] },
+        { k: "tbl_y1_2",  x: 2,  ans: ["0"] },
+        { k: "tbl_y1_3",  x: 3,  ans: ["2.24","2,24","2.2","2,2","√5","akar5"] },
+        { k: "tbl_y1_4",  x: 4,  ans: ["3.46","3,46","3.5","3,5","√12","akar12","2√3","2akar3"] },
+        { k: "tbl_y1_5",  x: 5,  ans: ["4.58","4,58","4.6","4,6","√21","akar21"] }
+      ];
+      const y2Key = [
+        { k: "tbl_y2_m4", x: -4, ans: ["error"] },
+        { k: "tbl_y2_m3", x: -3, ans: ["error"] },
+        { k: "tbl_y2_m2", x: -2, ans: ["0"] },
+        { k: "tbl_y2_m1", x: -1, ans: ["1"] },
+        { k: "tbl_y2_0",  x: 0,  ans: ["1.41","1,41","1.4","1,4","√2","akar2"] },
+        { k: "tbl_y2_2",  x: 2,  ans: ["2"] },
+        { k: "tbl_y2_3",  x: 3,  ans: ["2.24","2,24","2.2","2,2","√5","akar5"] },
+        { k: "tbl_y2_4",  x: 4,  ans: ["2.45","2,45","2.4","2,4","2.5","2,5","√6","akar6"] },
+        { k: "tbl_y2_5",  x: 5,  ans: ["2.65","2,65","2.6","2,6","2.7","2,7","√7","akar7"] }
+      ];
+      const y1Score = y1Key.filter(c => checkTblCell(data[c.k], c.ans)).length;
+      const y2Score = y2Key.filter(c => checkTblCell(data[c.k], c.ans)).length;
+      const y1Wrong = y1Key.filter(c => !checkTblCell(data[c.k], c.ans)).map(c => `x=${c.x}`).join(", ");
+      const y2Wrong = y2Key.filter(c => !checkTblCell(data[c.k], c.ans)).map(c => `x=${c.x}`).join(", ");
+
       return [
         { label: "Misi 1a — Garis Bilangan Syarat Akar 1 (x² - 4 ≥ 0)", userAns: `Kiri: [${data.nl_akar1_kiri||"?"}], Tengah: [${data.nl_akar1_tengah||"?"}], Kanan: [${data.nl_akar1_kanan||"?"}]`, maxPoints: 5, earnedPoints: (data.nl_akar1_kiri==="+" && data.nl_akar1_tengah==="-" && data.nl_akar1_kanan==="+") ? 5 : 0, whyWrong: "Untuk x < -2 positif (+), -2 < x < 2 negatif (-), dan x > 2 positif (+)." },
         { label: "Misi 1a — Garis Bilangan Syarat Akar 2 (x + 2 ≥ 0)", userAns: `Kiri: [${data.nl_akar2_kiri||"?"}], Kanan: [${data.nl_akar2_kanan||"?"}]`, maxPoints: 5, earnedPoints: (data.nl_akar2_kiri==="-" && data.nl_akar2_kanan==="+") ? 5 : 0, whyWrong: "Di kiri -2 bernilai negatif (-), di kanan -2 bernilai positif (+)." },
@@ -873,6 +906,8 @@
         { label: "Misi 1b (2) — Persamaan Kuadrat Baku", userAns: `x² - x - ${data.misi1b_persamaan||"-"} = 0`, maxPoints: 5, earnedPoints: clean(data.misi1b_persamaan)==="6" ? 5 : 0, whyWrong: "x² - 4 - x - 2 = 0 menjadi x² - x - 6 = 0." },
         { label: "Misi 1b (3) — Pemfaktoran", userAns: `(x - ${data.misi1b_faktor||"-"})(x + ${data.misi1b_faktor2||"-"}) = 0`, maxPoints: 5, earnedPoints: earnedFactor, whyWrong: factorReason },
         { label: "Misi 1b (4) — Calon Tersangka", userAns: `x₁ = ${data.misi1b_tersangka||"-"} atau x₂ = ${data.misi1b_tersangka2||"-"}`, maxPoints: 10, earnedPoints: earnedRoots, whyWrong: rootsReason },
+        { label: "Misi 2 — Tabel Uji Titik Bantu y₁ = √(x² - 4)", userAns: y1Key.map(c => `${c.x}:${data[c.k]||"-"}`).join(" | "), maxPoints: 9, earnedPoints: y1Score, whyWrong: `Kolom yang perlu diperbaiki: ${y1Wrong}. Nilai benar: (-4: 3,46/√12), (-3: 2,24/√5), (-2: 0), (-1: Error), (0: Error), (2: 0), (3: 2,24/√5), (4: 3,46/√12), (5: 4,58/√21).` },
+        { label: "Misi 2 — Tabel Uji Titik Bantu y₂ = √(x + 2)", userAns: y2Key.map(c => `${c.x}:${data[c.k]||"-"}`).join(" | "), maxPoints: 9, earnedPoints: y2Score, whyWrong: `Kolom yang perlu diperbaiki: ${y2Wrong}. Nilai benar: (-4: Error), (-3: Error), (-2: 0), (-1: 1), (0: 1,41/√2), (2: 2), (3: 2,24/√5), (4: 2,45/√6), (5: 2,65/√7).` },
         { label: "Misi 3 — Dugaan Titik Potong & Kecocokan", userAns: `${data.misi3_jml_potong||"-"} | Cocok: ${data.misi3_cocok||"-"}`, maxPoints: 10, earnedPoints: (clean(data.misi3_jml_potong).includes("2") && clean(data.misi3_cocok)==="ya") ? 10 : 0, whyWrong: "Terdapat 2 titik temu/potong dan cocok dengan hasil aljabar." },
         { label: "Misi 4 — Nilai y₁ dan y₂ Saat x = -2", userAns: `${data.misi4_xneg2_val||"-"}`, maxPoints: 10, earnedPoints: checkYPair(data.misi4_xneg2_val, ["0"]) ? 10 : 0, whyWrong: "Saat x = -2, nilai y₁ = 0 dan y₂ = 0." },
         { label: "Misi 4 — Nilai y₁ dan y₂ Saat x = 3", userAns: `${data.misi4_x3_val||"-"}`, maxPoints: 10, earnedPoints: checkYPair(data.misi4_x3_val, ["2.24","2,24","√5","akar5"]) ? 10 : 0, whyWrong: "Saat x = 3, nilai y₁ = √5 ≈ 2.24 dan y₂ = √5 ≈ 2.24." },
@@ -884,8 +919,9 @@
     function renderDiagnostics() {
       const data = currentData(), items = evaluateItems(data);
       const totalScore = items.reduce((s, i) => s + i.earnedPoints, 0);
+      const maxTotal = items.reduce((s, i) => s + i.maxPoints, 0);
       const fullCorrectCount = items.filter(i => i.earnedPoints === i.maxPoints).length;
-      $("#reviewScoreNum").textContent = `${totalScore} / 100`;
+      $("#reviewScoreNum").textContent = `${totalScore} / ${maxTotal}`;
       $("#reviewScoreSummary").textContent = `Kamu menjawab tepat penuh ${fullCorrectCount} dari ${items.length} indikator pemeriksaan otomatis.`;
       $("#diagnosticList").innerHTML = items.map(item => {
         const isFull = item.earnedPoints === item.maxPoints, isPartial = item.earnedPoints > 0 && !isFull;
